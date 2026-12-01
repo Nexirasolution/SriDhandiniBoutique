@@ -3,8 +3,8 @@
 import Link from 'next/link';
 import ProductCard from './ProductCard';
 
-// Design tokens — shared black / white / gold theme
-const INK = '#000000';
+// Design tokens — shared pink theme
+const INK = '#3D2932';
 
 // New Launches is a teaser, not the full catalog — cap it at 6 so it reads
 // as a curated pick rather than a dumping ground of everything new.
@@ -40,7 +40,7 @@ export default function ProductTabs({ newLaunches = [] }) {
         {/* Colors live in classes (not inline style) so the hover state can override them */}
         <Link
           href="/products?flag=newarrival"
-          className="inline-flex items-center gap-2 text-[12px] font-normal tracking-[2px] uppercase px-8 py-3 rounded-full transition-colors bg-black text-[#C9A227] border border-[#C9A227] hover:bg-[#C9A227] hover:text-black"
+          className="inline-flex items-center gap-2 text-[12px] font-normal tracking-[2px] uppercase px-8 py-3 rounded-full transition-colors bg-[#C2185B] text-[#FFF0F5] border border-[#C2185B] hover:bg-[#F4C2C2] hover:text-[#3D2932] hover:border-[#F4C2C2] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4C2C2] focus-visible:ring-offset-2"
         >
           Shop New Launches
         </Link>

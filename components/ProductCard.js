@@ -11,13 +11,19 @@ import { getVariantTotalStock } from '@/lib/stock';
 import { useWishlist } from '@/components/WhishlistContext'; // adjust path as needed
 import { useCart } from '@/components/CartContext';
 
-const INK = '#000000';
-const INK_SOFT = '#6B6B6B';
-const GOLD = '#C9A227';
-const GOLD_WASH = '#F6EFD9';
-const LINE = '#E8E8E8';
-const DISABLED = '#BDBDBD';
+// Theme palette
+const PRIMARY = '#F4C2C2';
+const SECONDARY = '#FFF0F5';
+const ACCENT = '#C2185B';
 const PAPER = '#FFFFFF';
+const INK = '#3D2932';
+
+// Derived neutrals (tints of the text color so they sit well with the pinks)
+const INK_SOFT = '#8A6F7A';
+const LINE = '#F4C2C2';
+const DISABLED = '#CDB8BF';
+const DISABLED_BG = '#F7E4E9';
+
 const FONT_SANS = "'Helvetica Neue', Helvetica, Arial, sans-serif";
 
 // Products with a sleeve or zip choice can't be added straight from the card,
@@ -25,16 +31,16 @@ const FONT_SANS = "'Helvetica Neue', Helvetica, Arial, sans-serif";
 const OPTION_FIELDS = ['sleeveOptions', 'zipOptions'];
 
 const BTN_BASE =
-  'inline-flex items-center justify-center gap-1.5 h-11 md:h-10 rounded-md text-[12px] sm:text-[13px] font-medium tracking-wide whitespace-nowrap transition-all active:scale-[0.97] disabled:opacity-40 disabled:cursor-not-allowed';
+  'inline-flex items-center justify-center gap-1.5 h-11 md:h-10 rounded-md text-[12px] sm:text-[13px] font-medium tracking-wide whitespace-nowrap transition-all active:scale-[0.97] disabled:opacity-40 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4C2C2] focus-visible:ring-offset-2';
 
-const BTN_CART = `${BTN_BASE} w-11 shrink-0 md:w-auto md:flex-1 md:px-3 bg-white text-black border border-[#C9A227] hover:bg-[#F6EFD9]`;
-const BTN_CART_ADDED = `${BTN_BASE} w-11 shrink-0 md:w-auto md:flex-1 md:px-3 bg-[#F6EFD9] text-black border border-[#C9A227]`;
-const BTN_BUY = `${BTN_BASE} flex-1 px-3 bg-black text-[#C9A227] border border-[#C9A227] hover:bg-[#C9A227] hover:text-black`;
-const BTN_FULL = `${BTN_BASE} w-full px-3 bg-black text-[#C9A227] border border-[#C9A227] hover:bg-[#C9A227] hover:text-black`;
+const BTN_CART = `${BTN_BASE} w-11 shrink-0 md:w-auto md:flex-1 md:px-3 bg-white text-[#3D2932] border border-[#C2185B] hover:bg-[#FFF0F5]`;
+const BTN_CART_ADDED = `${BTN_BASE} w-11 shrink-0 md:w-auto md:flex-1 md:px-3 bg-[#FFF0F5] text-[#C2185B] border border-[#C2185B]`;
+const BTN_BUY = `${BTN_BASE} flex-1 px-3 bg-[#C2185B] text-[#FFF0F5] border border-[#C2185B] hover:bg-[#F4C2C2] hover:text-[#3D2932] hover:border-[#F4C2C2]`;
+const BTN_FULL = `${BTN_BASE} w-full px-3 bg-[#C2185B] text-[#FFF0F5] border border-[#C2185B] hover:bg-[#F4C2C2] hover:text-[#3D2932] hover:border-[#F4C2C2]`;
 
 // Static style objects: created once instead of on every render of every card
 const ROOT_STYLE = { background: PAPER, fontFamily: FONT_SANS };
-const IMG_WELL_STYLE = { background: GOLD_WASH };
+const IMG_WELL_STYLE = { background: SECONDARY };
 const WISH_BTN_STYLE = { background: 'rgba(255,255,255,0.9)', backdropFilter: 'blur(2px)' };
 const TITLE_STYLE = { color: INK, lineHeight: 1.375, minHeight: '2.75em' };
 const BADGE_BASE = { padding: '5px 12px', borderRadius: '999px' };
@@ -150,14 +156,14 @@ function ProductCard({ product }) {
           ) : lowStock ? (
             <span
               className="text-[11px] font-semibold uppercase tracking-wider"
-              style={{ ...BADGE_BASE, color: PAPER, background: INK }}
+              style={{ ...BADGE_BASE, color: SECONDARY, background: INK }}
             >
               {totalStock} left
             </span>
           ) : discountPct > 0 ? (
             <span
               className="text-[11px] font-semibold uppercase tracking-wider"
-              style={{ ...BADGE_BASE, color: INK, background: GOLD }}
+              style={{ ...BADGE_BASE, color: SECONDARY, background: ACCENT }}
             >
               Sale
             </span>
@@ -176,8 +182,8 @@ function ProductCard({ product }) {
           <Heart
             className="w-4 h-4"
             strokeWidth={2}
-            style={{ color: wishlisted ? GOLD : INK }}
-            fill={wishlisted ? GOLD : 'none'}
+            style={{ color: wishlisted ? ACCENT : INK }}
+            fill={wishlisted ? ACCENT : 'none'}
           />
         </button>
       </div>
@@ -198,7 +204,7 @@ function ProductCard({ product }) {
             </span>
           )}
           {discountPct > 0 && (
-            <span className="text-xs font-medium" style={{ color: INK }}>
+            <span className="text-xs font-semibold" style={{ color: ACCENT }}>
               {discountPct}% off
             </span>
           )}
@@ -218,12 +224,12 @@ function ProductCard({ product }) {
                 disabled={soldOut}
                 onClick={() => setSelectedSize(s.size)}
                 aria-pressed={active}
-                className="min-w-[30px] h-7 px-2 text-[11px] font-medium transition-colors"
+                className="min-w-[30px] h-7 px-2 text-[11px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4C2C2]"
                 style={{
                   borderRadius: '4px',
-                  border: `1px solid ${active ? INK : LINE}`,
-                  background: active ? INK : PAPER,
-                  color: soldOut ? DISABLED : active ? PAPER : INK,
+                  border: `1px solid ${active ? ACCENT : LINE}`,
+                  background: active ? ACCENT : PAPER,
+                  color: soldOut ? DISABLED : active ? SECONDARY : INK,
                   textDecoration: soldOut ? 'line-through' : 'none',
                   cursor: soldOut ? 'not-allowed' : 'pointer',
                 }}
@@ -238,7 +244,12 @@ function ProductCard({ product }) {
       {/* Actions */}
       <div className="mt-3 flex items-stretch gap-2">
         {outOfStock ? (
-          <button type="button" disabled className={`${BTN_BASE} w-full`} style={{ background: LINE, color: INK_SOFT }}>
+          <button
+            type="button"
+            disabled
+            className={`${BTN_BASE} w-full`}
+            style={{ background: DISABLED_BG, color: INK_SOFT }}
+          >
             Out of stock
           </button>
         ) : needsProductPage ? (

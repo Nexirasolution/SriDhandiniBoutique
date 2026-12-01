@@ -6,12 +6,12 @@ import '@/models/Category'; // registers the Category schema — required for .p
 
 export const dynamic = 'force-dynamic'; // never cache/statically render this page
 
-// White, black and gold palette (matches the other pages)
-const PAPER = '#FFFFFF';
-const BLACK = '#000000';
-const GREY = '#5E5E5E';      // secondary text on white
-const GOLD = '#C9A24B';      // rules and accents
-const GOLD_DEEP = '#8C6A12'; // gold text on white (readable contrast)
+// Blush pink palette (matches the product page)
+const PRIMARY = '#F4C2C2';   // rules and soft fills
+const ACCENT = '#C2185B';    // highlights
+const PAPER = '#FFFFFF';     // page background
+const INK = '#3D2932';       // main text
+const GREY = '#7A6670';      // secondary text on white
 const FONT_SERIF = "Georgia, 'Times New Roman', serif";
 
 const SORT_MAP = {
@@ -54,18 +54,18 @@ export default async function ProductsPage({ searchParams }) {
   const { products, total } = await getAllProducts(sort);
 
   return (
-    <section className="max-w-6xl mx-auto px-5 py-16" style={{ background: PAPER }}>
+    <section className="max-w-6xl mx-auto px-5 py-16" style={{ background: PAPER, color: INK }}>
       <div
         className="mb-8 pb-5 flex items-baseline justify-between flex-wrap gap-3"
-        style={{ borderBottom: `1px solid ${GOLD}` }}
+        style={{ borderBottom: `1px solid ${PRIMARY}` }}
       >
         <h1
           className="text-3xl sm:text-4xl tracking-tight"
-          style={{ fontFamily: FONT_SERIF, color: BLACK, fontWeight: 400 }}
+          style={{ fontFamily: FONT_SERIF, color: INK, fontWeight: 400 }}
         >
           All Products
         </h1>
-        <span className="text-xs tracking-wide" style={{ color: GOLD_DEEP }}>
+        <span className="text-xs font-medium tracking-wide" style={{ color: ACCENT }}>
           {total} {total === 1 ? 'item' : 'items'}
         </span>
       </div>

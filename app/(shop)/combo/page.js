@@ -5,13 +5,13 @@ import Link from 'next/link';
 import { formatINR } from '@/lib/utils';
 import { Tag } from 'lucide-react';
 
-// White / black / gold theme
-const INK = '#0A0A0A';
-const INK_SOFT = '#5A5A5A';
-const GOLD = '#C9A227';
-const GOLD_DEEP = '#A8861A'; // darker gold for text/icons on white
-const GOLD_WASH = '#F7F0D8';
-const LINE = '#E8E2D0';
+// Rose / blush theme
+const PRIMARY = '#F4C2C2';
+const SECONDARY = '#FFF0F5';
+const ACCENT = '#C2185B';
+const INK = '#3D2932';
+const INK_SOFT = '#8A6F7B';   // softened tint of INK for secondary text
+const LINE = '#F4C2C2';       // borders use the primary blush
 const PAPER = '#FFFFFF';
 const FONT_SERIF = "'Playfair Display', Georgia, 'Times New Roman', serif";
 
@@ -28,19 +28,19 @@ export default async function CombosPage() {
     <div className="min-h-[60vh]" style={{ background: PAPER }}>
 
       {/* Header band */}
-      <header style={{ background: INK, borderBottom: `2px solid ${GOLD}` }}>
+      <header style={{ background: SECONDARY, borderBottom: `2px solid ${ACCENT}` }}>
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
           <div>
             <h1
-              className="text-[28px] sm:text-4xl leading-tight text-white"
-              style={{ fontFamily: FONT_SERIF }}
+              className="text-[28px] sm:text-4xl leading-tight"
+              style={{ fontFamily: FONT_SERIF, color: INK }}
             >
               Combo Offers
             </h1>
-            <p className="text-sm mt-2" style={{ color: 'rgba(255,255,255,0.65)' }}>Buy together, save together</p>
+            <p className="text-sm mt-2" style={{ color: INK_SOFT }}>Buy together, save together</p>
           </div>
           {combos.length > 0 && (
-            <p className="text-sm shrink-0" style={{ color: GOLD }}>
+            <p className="text-sm font-medium shrink-0" style={{ color: ACCENT }}>
               {combos.length} {combos.length === 1 ? 'combo' : 'combos'} available
             </p>
           )}
@@ -50,7 +50,12 @@ export default async function CombosPage() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
         {combos.length === 0 ? (
           <div className="text-center py-20" style={{ color: INK_SOFT }}>
-            <Tag size={32} className="mx-auto mb-3" style={{ color: GOLD }} strokeWidth={1.5} />
+            <div
+              className="mx-auto mb-4 flex items-center justify-center w-16 h-16 rounded-full"
+              style={{ background: SECONDARY }}
+            >
+              <Tag size={28} style={{ color: ACCENT }} strokeWidth={1.5} />
+            </div>
             <p className="text-base" style={{ color: INK, fontFamily: FONT_SERIF }}>No combo offers right now</p>
             <p className="text-sm mt-1.5">New bundles are added regularly. Please check back soon.</p>
           </div>
@@ -71,11 +76,11 @@ export default async function CombosPage() {
                 <Link
                   key={c._id}
                   href={`/combo/${c.slug}`}
-                  className="group block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C9A227]"
+                  className="group block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C2185B]"
                 >
                   <div
-                    className="relative w-full aspect-[4/5] overflow-hidden transition-colors group-hover:border-[#C9A227]"
-                    style={{ background: GOLD_WASH, border: `1px solid ${LINE}`, borderRadius: '2px' }}
+                    className="relative w-full aspect-[4/5] overflow-hidden transition-colors group-hover:border-[#C2185B]"
+                    style={{ background: SECONDARY, border: `1px solid ${LINE}`, borderRadius: '2px' }}
                   >
                     {c.images?.[0] && (
                       <img
@@ -87,7 +92,7 @@ export default async function CombosPage() {
                     {pct > 0 && (
                       <div
                         className="absolute top-2 left-2 text-[10px] sm:text-[11px] font-medium px-2 py-1 flex items-center gap-1"
-                        style={{ background: GOLD, color: INK, borderRadius: '2px' }}
+                        style={{ background: ACCENT, color: PAPER, borderRadius: '2px' }}
                       >
                         <Tag size={10} strokeWidth={2} /> {pct}% off
                       </div>
@@ -95,7 +100,7 @@ export default async function CombosPage() {
                     {isColorPack && (
                       <div
                         className="absolute top-2 right-2 text-[10px] sm:text-[11px] font-medium px-2 py-1"
-                        style={{ background: INK, color: PAPER, borderRadius: '2px' }}
+                        style={{ background: PAPER, color: INK, border: `1px solid ${PRIMARY}`, borderRadius: '2px' }}
                       >
                         Color pack
                       </div>
@@ -113,7 +118,7 @@ export default async function CombosPage() {
                       )}
                     </div>
                     {savings > 0 && (
-                      <p className="text-[11px] mt-0.5 font-medium" style={{ color: GOLD_DEEP }}>
+                      <p className="text-[11px] mt-0.5 font-medium" style={{ color: ACCENT }}>
                         Save {formatINR(savings)}
                       </p>
                     )}

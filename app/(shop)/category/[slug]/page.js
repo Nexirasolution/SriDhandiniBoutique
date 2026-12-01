@@ -7,9 +7,9 @@ import { ChevronRight, ShoppingBag } from 'lucide-react';
 import ProductCard from '@/components/ProductCard';
 import Filters from '@/components/Filters';
 
-// White / black / gold theme
-// black  #0A0A0A   gold  #C9A227   deep gold #A8861A
-// gold wash #F7F0D8   line #E8E2D0   muted #5A5A5A
+// Rose / blush theme
+// primary #F4C2C2   secondary #FFF0F5   accent #C2185B   accent hover #A3144A
+// text #3D2932      muted #8A6F7B       background #FFFFFF
 const FONT_SERIF = "'Playfair Display', Georgia, 'Times New Roman', serif";
 
 function flagToSortValue(flag) {
@@ -81,15 +81,15 @@ export default function CategoryPage() {
     category?.name || 'Products';
 
   return (
-    <div className="bg-white text-[#0A0A0A]">
+    <div className="bg-white text-[#3D2932]">
 
       {/* ── Header band ─────────────────────────────────────────── */}
-      <header className="bg-[#0A0A0A] border-b-2 border-[#C9A227]">
+      <header className="bg-[#FFF0F5] border-b-2 border-[#C2185B]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-5 pb-8 sm:pb-10">
 
           {/* Breadcrumb */}
-          <nav aria-label="Breadcrumb" className="flex items-center flex-wrap gap-1 text-xs text-white/60">
-            <Link href="/" className="hover:text-[#C9A227] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C9A227]">
+          <nav aria-label="Breadcrumb" className="flex items-center flex-wrap gap-1 text-xs text-[#8A6F7B]">
+            <Link href="/" className="hover:text-[#C2185B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C2185B]">
               Home
             </Link>
             {category?.parent && (
@@ -97,31 +97,31 @@ export default function CategoryPage() {
                 <ChevronRight size={12} aria-hidden="true" />
                 <Link
                   href={`/category/${category.parent.slug}`}
-                  className="hover:text-[#C9A227] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C9A227]"
+                  className="hover:text-[#C2185B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C2185B]"
                 >
                   {category.parent.name}
                 </Link>
               </>
             )}
             <ChevronRight size={12} aria-hidden="true" />
-            <span className="text-white/90">{category?.name || 'Products'}</span>
+            <span className="text-[#3D2932]">{category?.name || 'Products'}</span>
           </nav>
 
           <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
             <div className="max-w-2xl">
               <h1
-                className="text-[28px] sm:text-4xl leading-tight text-white"
+                className="text-[28px] sm:text-4xl leading-tight text-[#3D2932]"
                 style={{ fontFamily: FONT_SERIF }}
               >
                 {heading}
               </h1>
               {category?.description && (
-                <p className="text-sm mt-2 text-white/65 leading-relaxed">{category.description}</p>
+                <p className="text-sm mt-2 text-[#8A6F7B] leading-relaxed">{category.description}</p>
               )}
             </div>
 
             {!loading && (
-              <p className="text-sm text-[#C9A227] shrink-0">
+              <p className="text-sm font-medium text-[#C2185B] shrink-0">
                 {products.length} {products.length === 1 ? 'style' : 'styles'}
               </p>
             )}
@@ -139,9 +139,9 @@ export default function CategoryPage() {
                 <Link
                   key={sub._id}
                   href={`/category/${sub.slug}`}
-                  className="group flex-shrink-0 w-24 sm:w-28 flex flex-col items-center gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C9A227]"
+                  className="group flex-shrink-0 w-24 sm:w-28 flex flex-col items-center gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C2185B]"
                 >
-                  <div className="w-full aspect-[3/4] overflow-hidden rounded-t-full bg-[#F7F0D8] border border-[#E8E2D0] group-hover:border-[#C9A227]">
+                  <div className="w-full aspect-[3/4] overflow-hidden rounded-t-full bg-[#FFF0F5] border border-[#F4C2C2] group-hover:border-[#C2185B]">
                     {sub.image && (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
@@ -151,7 +151,7 @@ export default function CategoryPage() {
                       />
                     )}
                   </div>
-                  <span className="text-xs font-medium text-center leading-tight text-[#0A0A0A] group-hover:text-[#A8861A]">
+                  <span className="text-xs font-medium text-center leading-tight text-[#3D2932] group-hover:text-[#C2185B]">
                     {sub.name}
                   </span>
                 </Link>
@@ -161,7 +161,7 @@ export default function CategoryPage() {
         )}
 
         {/* ── Toolbar: sort/filter ──────────────────────────────── */}
-        <div className="mt-6 py-3 border-y border-[#E8E2D0]">
+        <div className="mt-6 py-3 border-y border-[#F4C2C2]">
           <Filters sort={sort} onSortChange={handleSortChange} />
         </div>
 
@@ -171,24 +171,26 @@ export default function CategoryPage() {
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-8 sm:gap-x-6">
               {Array.from({ length: 8 }).map((_, i) => (
                 <div key={i}>
-                  <div className="aspect-[3/4] bg-[#F7F0D8]/60 border border-[#E8E2D0] animate-pulse" />
-                  <div className="mt-3 h-3 w-3/4 bg-[#F7F0D8]/60 animate-pulse" />
-                  <div className="mt-2 h-3 w-1/3 bg-[#F7F0D8]/60 animate-pulse" />
+                  <div className="aspect-[3/4] bg-[#FFF0F5] border border-[#F4C2C2] animate-pulse" />
+                  <div className="mt-3 h-3 w-3/4 bg-[#F4C2C2]/50 animate-pulse" />
+                  <div className="mt-2 h-3 w-1/3 bg-[#F4C2C2]/50 animate-pulse" />
                 </div>
               ))}
             </div>
           ) : products.length === 0 ? (
             <div className="text-center py-16 sm:py-24 max-w-sm mx-auto">
-              <ShoppingBag size={30} strokeWidth={1.5} className="mx-auto mb-4 text-[#C9A227]" />
-              <p className="text-lg" style={{ fontFamily: FONT_SERIF }}>
+              <div className="mx-auto mb-5 flex items-center justify-center w-16 h-16 rounded-full bg-[#FFF0F5]">
+                <ShoppingBag size={28} strokeWidth={1.5} className="text-[#C2185B]" />
+              </div>
+              <p className="text-lg text-[#3D2932]" style={{ fontFamily: FONT_SERIF }}>
                 No products in this category yet
               </p>
-              <p className="text-sm mt-1.5 text-[#5A5A5A]">
+              <p className="text-sm mt-1.5 text-[#8A6F7B]">
                 New styles arrive every week. Browse the rest of the collection in the meantime.
               </p>
               <Link
                 href="/"
-                className="inline-block mt-6 px-6 py-3 text-sm font-medium bg-[#0A0A0A] text-white rounded-[4px] transition-colors hover:bg-[#C9A227] hover:text-[#0A0A0A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9A227]"
+                className="inline-block mt-6 px-6 py-3 text-sm font-medium bg-[#C2185B] text-white rounded-[4px] transition-colors hover:bg-[#A3144A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C2185B]"
               >
                 Continue Shopping
               </Link>

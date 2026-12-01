@@ -4,10 +4,12 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { Instagram, ChevronDown } from 'lucide-react';
 
-const GOLD = '#C9A227';
-const INK = '#000000';
-const INK_SOFT = 'rgba(0,0,0,0.65)';
-const LINE = 'rgba(0,0,0,0.12)';
+// Blush pink palette — matches Footer
+const PRIMARY   = '#F4C2C2';
+const ACCENT    = '#C2185B';
+const TEXT      = '#3D2932';
+const TEXT_SOFT = 'rgba(61,41,50,0.7)';
+const LINE      = PRIMARY;
 
 // Actual WhatsApp glyph (brand mark) — lucide's MessageCircle is a generic
 // chat bubble, not the real logo, so this is an inline SVG instead.
@@ -28,13 +30,13 @@ function AccordionSection({ id, title, openSection, onToggle, children }) {
         onClick={() => onToggle(id)}
         className="w-full flex items-center justify-between py-3.5 sm:py-0 sm:mb-4 sm:pointer-events-none sm:cursor-default"
       >
-        <span className="font-medium text-[11px] tracking-wide uppercase" style={{ color: INK_SOFT }}>
+        <span className="font-medium text-[11px] tracking-wide uppercase" style={{ color: ACCENT }}>
           {title}
         </span>
         <ChevronDown
           size={14}
           className="sm:hidden transition-transform duration-200"
-          style={{ color: INK_SOFT, transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)' }}
+          style={{ color: ACCENT, transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)' }}
         />
       </button>
 
@@ -57,7 +59,7 @@ export default function FooterLinks({ categories, quickLinks, whatsapp, instagra
           <ul className="space-y-2.5">
             {categories.map((cat) => (
               <li key={cat.slug}>
-                <Link href={`/category/${cat.slug}`} className="text-[13px] transition-colors" style={{ color: INK }}>
+                <Link href={`/category/${cat.slug}`} className="text-[13px] transition-colors" style={{ color: TEXT }}>
                   <span className="hover:opacity-70 transition-opacity">{cat.name}</span>
                 </Link>
               </li>
@@ -72,7 +74,7 @@ export default function FooterLinks({ categories, quickLinks, whatsapp, instagra
           <ul className="space-y-2.5">
             {quickLinks.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className="text-[13px] transition-colors" style={{ color: INK }}>
+                <Link href={link.href} className="text-[13px] transition-colors" style={{ color: TEXT }}>
                   <span className="hover:opacity-70 transition-opacity">{link.label}</span>
                 </Link>
               </li>
@@ -91,7 +93,7 @@ export default function FooterLinks({ categories, quickLinks, whatsapp, instagra
               rel="noreferrer"
               aria-label="WhatsApp"
               className="flex items-center justify-center w-9 h-9 rounded-full transition-opacity hover:opacity-75"
-              style={{ background: 'transparent', border: `1px solid ${GOLD}`, color: INK }}
+              style={{ background: 'transparent', border: `1px solid ${ACCENT}`, color: ACCENT }}
             >
               <WhatsAppIcon size={16} />
             </a>
@@ -102,19 +104,19 @@ export default function FooterLinks({ categories, quickLinks, whatsapp, instagra
               rel="noreferrer"
               aria-label="Instagram"
               className="flex items-center justify-center w-9 h-9 rounded-full transition-opacity hover:opacity-75"
-              style={{ background: 'transparent', border: `1px solid ${GOLD}`, color: INK }}
+              style={{ background: 'transparent', border: `1px solid ${ACCENT}`, color: ACCENT }}
             >
               <Instagram size={16} strokeWidth={1.75} />
             </a>
           </div>
 
-          <div className="text-xs space-y-3 leading-relaxed" style={{ color: INK_SOFT }}>
+          <div className="text-xs space-y-3 leading-relaxed" style={{ color: TEXT_SOFT }}>
             <p>
-              <span className="font-semibold" style={{ color: INK }}>WhatsApp</span><br />
+              <span className="font-semibold" style={{ color: TEXT }}>WhatsApp</span><br />
               +91 90034 10378
             </p>
             <p>
-              <span className="font-semibold" style={{ color: INK }}>Email</span><br />
+              <span className="font-semibold" style={{ color: TEXT }}>Email</span><br />
               sridhandhniboutique@gmail.com
             </p>
           </div>

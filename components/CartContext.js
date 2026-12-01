@@ -6,11 +6,15 @@ import toast from 'react-hot-toast';
 const CartContext = createContext(null);
 const STORAGE_KEY = 'lb_cart_v1';
 
-// ── Brand tokens — black / white / gold minimalist theme ────
-const GOLD      = '#C9A227';
-const INK       = '#000000';
-const INK_SOFT  = '#6B6B6B';
-const RUST      = '#B0503A'; // status color for out-of-stock errors — kept red on purpose
+// ── Brand tokens — blush pink theme ─────────────────────────
+const PRIMARY    = '#F4C2C2'; // blush pink
+const SECONDARY  = '#FFF0F5'; // lavender blush (toast background)
+const ACCENT     = '#C2185B'; // raspberry (success / brand accents)
+const BACKGROUND = '#FFFFFF';
+const TEXT       = '#3D2932'; // deep plum-brown
+const TEXT_SOFT  = '#8C6E7A'; // muted version of TEXT for secondary info
+const ERROR      = '#B3261E'; // out-of-stock errors — kept red on purpose so it
+                              // stays distinct from the pink accent
 
 const toastBase = {
   duration: 2500,
@@ -18,12 +22,17 @@ const toastBase = {
     fontFamily: 'inherit',
     fontSize: '13px',
     fontWeight: 600,
-    color: INK,
-    background: '#FFFFFF',
-    borderRadius: '4px',
+    color: TEXT,
+    background: SECONDARY,
+    border: `1px solid ${PRIMARY}`,
+    borderRadius: '8px',
     padding: '10px 14px',
-    boxShadow: '0 2px 12px rgba(0,0,0,0.08)',
-    borderLeft: `3px solid ${GOLD}`,
+    boxShadow: '0 2px 12px rgba(194,24,91,0.12)',
+    borderLeft: `3px solid ${ACCENT}`,
+  },
+  iconTheme: {
+    primary: ACCENT,
+    secondary: BACKGROUND,
   },
 };
 
@@ -32,8 +41,8 @@ function brandToast(message, opts = {}) {
     (t) => (
       <div style={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
         <span>{message}</span>
-        <span style={{ fontSize: 9, color: INK_SOFT, fontWeight: 700, letterSpacing: '1px', textTransform: 'uppercase' }}>
-         Sri Dhandhni Boutique
+        <span style={{ fontSize: 9, color: ACCENT, fontWeight: 700, letterSpacing: '1px', textTransform: 'uppercase' }}>
+          Sri Dhandhni Boutique
         </span>
       </div>
     ),
@@ -113,7 +122,7 @@ export function CartProvider({ children }) {
     if (blocked) {
       brandToast('Sorry, this item is out of stock', {
         icon: '⚠️',
-        style: { ...toastBase.style, borderLeftColor: RUST },
+        style: { ...toastBase.style, borderLeftColor: ERROR },
       });
       return;
     }
@@ -121,14 +130,14 @@ export function CartProvider({ children }) {
     if (clamped) {
       brandToast('Only limited stock available — quantity adjusted', {
         icon: '⚠️',
-        style: { ...toastBase.style, borderLeftColor: INK },
+        style: { ...toastBase.style, borderLeftColor: PRIMARY },
       });
       return;
     }
 
     brandToast('Added to cart', {
       icon: '✓',
-      style: { ...toastBase.style, borderLeftColor: GOLD },
+      style: { ...toastBase.style, borderLeftColor: ACCENT },
     });
   }, []);
 
@@ -177,7 +186,7 @@ export function CartProvider({ children }) {
     if (addedCount === 0 && blockedCount > 0) {
       brandToast('Sorry, those items are out of stock', {
         icon: '⚠️',
-        style: { ...toastBase.style, borderLeftColor: RUST },
+        style: { ...toastBase.style, borderLeftColor: ERROR },
       });
       return;
     }
@@ -185,14 +194,14 @@ export function CartProvider({ children }) {
     if (clampedCount > 0 || blockedCount > 0) {
       brandToast('Added to cart — some quantities were limited by stock', {
         icon: '⚠️',
-        style: { ...toastBase.style, borderLeftColor: INK },
+        style: { ...toastBase.style, borderLeftColor: PRIMARY },
       });
       return;
     }
 
     brandToast('Added to cart', {
       icon: '✓',
-      style: { ...toastBase.style, borderLeftColor: GOLD },
+      style: { ...toastBase.style, borderLeftColor: ACCENT },
     });
   }, []);
 
@@ -205,7 +214,7 @@ export function CartProvider({ children }) {
         if (qty > max) {
           brandToast(`Only ${max} left in stock`, {
             icon: '⚠️',
-            style: { ...toastBase.style, borderLeftColor: INK },
+            style: { ...toastBase.style, borderLeftColor: PRIMARY },
           });
         }
         return { ...i, qty: nextQty };
@@ -217,7 +226,7 @@ export function CartProvider({ children }) {
     setItems((prev) => prev.filter((i) => cartKey(i) !== key));
     brandToast('Removed from cart', {
       icon: '🗑️',
-      style: { ...toastBase.style, borderLeftColor: INK_SOFT },
+      style: { ...toastBase.style, borderLeftColor: TEXT_SOFT },
     });
   }, []);
 
@@ -235,7 +244,7 @@ export function CartProvider({ children }) {
     setItems([]);
     brandToast('Cart cleared', {
       icon: '✕',
-      style: { ...toastBase.style, borderLeftColor: INK_SOFT },
+      style: { ...toastBase.style, borderLeftColor: TEXT_SOFT },
     });
   }, []);
 

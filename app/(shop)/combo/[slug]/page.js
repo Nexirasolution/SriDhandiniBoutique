@@ -7,14 +7,13 @@ import ColorPackSelector from '@/components/ColorPackSelector';
 import ComboImageGallery from '@/components/ComboImageGallery';
 import { Package, Tag, CheckCircle2, RotateCcw, Shield, Truck } from 'lucide-react';
 
-// White / black / gold theme
-const INK = '#0A0A0A';
-const INK_SOFT = '#5A5A5A';
-const GOLD = '#C9A227';
-const GOLD_DEEP = '#A8861A'; // darker gold for text/icons on white
-const GOLD_WASH = '#F7F0D8';
-const SURFACE = '#FAF8F3';
-const LINE = '#E8E2D0';
+// Rose / blush theme
+const PRIMARY = '#F4C2C2';
+const SECONDARY = '#FFF0F5';
+const ACCENT = '#C2185B';
+const INK = '#3D2932';
+const INK_SOFT = '#8A6F7B';   // softened tint of INK for secondary text
+const LINE = '#F4C2C2';       // borders use the primary blush
 const PAPER = '#FFFFFF';
 const FONT_SERIF = "'Playfair Display', Georgia, 'Times New Roman', serif";
 
@@ -48,8 +47,8 @@ export default async function ComboPage({ params }) {
       {/* Offer strip */}
       {savingsPct > 0 && (
         <div
-          className="text-center text-xs sm:text-sm py-2.5 px-4"
-          style={{ background: INK, color: GOLD, borderBottom: `2px solid ${GOLD}` }}
+          className="text-center text-xs sm:text-sm py-2.5 px-4 font-medium"
+          style={{ background: ACCENT, color: PAPER, borderBottom: `2px solid ${PRIMARY}` }}
         >
           Limited combo offer — save {savingsPct}% when you bundle
         </div>
@@ -67,13 +66,13 @@ export default async function ComboPage({ params }) {
               <ComboImageGallery
                 images={plain.images}
                 alt={plain.name}
-                peachLight={GOLD_WASH}
+                peachLight={SECONDARY}
                 line={LINE}
                 badge={
                   savingsPct > 0 && (
                     <div
                       className="absolute top-3 left-3 text-xs font-medium px-2.5 py-1"
-                      style={{ background: GOLD, color: INK, borderRadius: '2px' }}
+                      style={{ background: ACCENT, color: PAPER, borderRadius: '2px' }}
                     >
                       {savingsPct}% off
                     </div>
@@ -85,7 +84,7 @@ export default async function ComboPage({ params }) {
             <div className="flex flex-col">
               <span
                 className="self-start text-xs px-2.5 py-1 mb-3"
-                style={{ background: GOLD_WASH, color: GOLD_DEEP, border: `1px solid ${LINE}`, borderRadius: '2px' }}
+                style={{ background: SECONDARY, color: ACCENT, border: `1px solid ${LINE}`, borderRadius: '2px' }}
               >
                 Exclusive bundle
               </span>
@@ -95,13 +94,13 @@ export default async function ComboPage({ params }) {
               >
                 {plain.name}
               </h1>
-              <div className="mt-3 h-[2px] w-12" style={{ background: GOLD }} />
+              <div className="mt-3 h-[2px] w-12" style={{ background: ACCENT }} />
               {plain.description && (
                 <p className="text-sm mt-4 leading-relaxed max-w-[46ch]" style={{ color: INK_SOFT }}>{plain.description}</p>
               )}
 
               {/* Price block */}
-              <div className="mt-6 p-4" style={{ background: SURFACE, border: `1px solid ${LINE}`, borderRadius: '3px' }}>
+              <div className="mt-6 p-4" style={{ background: SECONDARY, border: `1px solid ${LINE}`, borderRadius: '3px' }}>
                 <div className="flex items-baseline gap-3">
                   <span className="text-[28px] font-semibold" style={{ color: INK, fontFamily: FONT_SERIF }}>{formatINR(plain.comboPrice)}</span>
                   {plain.originalPrice > plain.comboPrice && (
@@ -110,8 +109,8 @@ export default async function ComboPage({ params }) {
                 </div>
                 {plain.originalPrice - plain.comboPrice > 0 && (
                   <div className="flex items-center gap-1.5 mt-1.5">
-                    <Tag size={13} style={{ color: GOLD_DEEP }} strokeWidth={2} />
-                    <p className="text-sm font-medium" style={{ color: GOLD_DEEP }}>You save {formatINR(plain.originalPrice - plain.comboPrice)} with this combo</p>
+                    <Tag size={13} style={{ color: ACCENT }} strokeWidth={2} />
+                    <p className="text-sm font-medium" style={{ color: ACCENT }}>You save {formatINR(plain.originalPrice - plain.comboPrice)} with this combo</p>
                   </div>
                 )}
               </div>
@@ -119,7 +118,7 @@ export default async function ComboPage({ params }) {
               {/* What's included */}
               <div className="mt-7">
                 <div className="flex items-center gap-2 mb-3">
-                  <Package size={16} style={{ color: GOLD_DEEP }} strokeWidth={1.75} />
+                  <Package size={16} style={{ color: ACCENT }} strokeWidth={1.75} />
                   <h3 className="text-base" style={{ color: INK, fontFamily: FONT_SERIF }}>
                     What&rsquo;s included <span className="text-sm" style={{ color: INK_SOFT, fontFamily: 'inherit' }}>({plain.products?.length})</span>
                   </h3>
@@ -129,14 +128,14 @@ export default async function ComboPage({ params }) {
                     <div
                       key={i}
                       className="flex items-center gap-2.5 px-3 py-2.5"
-                      style={{ background: PAPER, border: `1px solid ${LINE}`, borderLeft: `3px solid ${GOLD}`, borderRadius: '2px' }}
+                      style={{ background: PAPER, border: `1px solid ${LINE}`, borderLeft: `3px solid ${ACCENT}`, borderRadius: '2px' }}
                     >
-                      <CheckCircle2 size={15} style={{ color: GOLD_DEEP }} className="shrink-0" strokeWidth={1.75} />
+                      <CheckCircle2 size={15} style={{ color: ACCENT }} className="shrink-0" strokeWidth={1.75} />
                       <span className="text-sm" style={{ color: INK }}>{p.product?.name || 'Product unavailable'}</span>
                       {p.size && (
                         <span
                           className="ml-auto text-xs px-2 py-0.5 shrink-0"
-                          style={{ background: GOLD_WASH, color: INK, borderRadius: '2px' }}
+                          style={{ background: PRIMARY, color: INK, borderRadius: '2px' }}
                         >
                           Size {p.size}
                         </span>
@@ -160,24 +159,24 @@ export default async function ComboPage({ params }) {
         {/* Trust row */}
         <div
           className="mt-10 sm:mt-14 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 p-5 sm:p-6"
-          style={{ background: SURFACE, borderTop: `2px solid ${GOLD}`, border: `1px solid ${LINE}`, borderTopWidth: '2px', borderTopColor: GOLD }}
+          style={{ background: SECONDARY, border: `1px solid ${LINE}`, borderTopWidth: '2px', borderTopColor: ACCENT }}
         >
           <div className="flex gap-3 items-start">
-            <Truck size={18} style={{ color: GOLD_DEEP }} className="shrink-0 mt-0.5" strokeWidth={1.5} />
+            <Truck size={18} style={{ color: ACCENT }} className="shrink-0 mt-0.5" strokeWidth={1.5} />
             <div>
               <p className="text-sm font-medium" style={{ color: INK }}>Free delivery</p>
               <p className="text-xs mt-0.5" style={{ color: INK_SOFT }}>Free shipping on all combo orders across India.</p>
             </div>
           </div>
           <div className="flex gap-3 items-start">
-            <RotateCcw size={18} style={{ color: GOLD_DEEP }} className="shrink-0 mt-0.5" strokeWidth={1.5} />
+            <RotateCcw size={18} style={{ color: ACCENT }} className="shrink-0 mt-0.5" strokeWidth={1.5} />
             <div>
               <p className="text-sm font-medium" style={{ color: INK }}>7-day returns</p>
               <p className="text-xs mt-0.5" style={{ color: INK_SOFT }}>Not satisfied? Return within 7 days for a full refund.</p>
             </div>
           </div>
           <div className="flex gap-3 items-start">
-            <Shield size={18} style={{ color: GOLD_DEEP }} className="shrink-0 mt-0.5" strokeWidth={1.5} />
+            <Shield size={18} style={{ color: ACCENT }} className="shrink-0 mt-0.5" strokeWidth={1.5} />
             <div>
               <p className="text-sm font-medium" style={{ color: INK }}>100% genuine</p>
               <p className="text-xs mt-0.5" style={{ color: INK_SOFT }}>Every piece is quality-checked before dispatch.</p>
@@ -200,7 +199,7 @@ export default async function ComboPage({ params }) {
       {!isColorPack && (
         <div
           className="sm:hidden fixed bottom-0 left-0 right-0 z-40 px-4 py-3"
-          style={{ background: PAPER, borderTop: `2px solid ${GOLD}` }}
+          style={{ background: PAPER, borderTop: `2px solid ${ACCENT}` }}
         >
           <AddComboButton combo={plain} />
         </div>

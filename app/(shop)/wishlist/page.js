@@ -6,11 +6,12 @@ import { Heart } from 'lucide-react';
 import { useWishlist } from '@/components/WhishlistContext';
 import ProductCard from '@/components/ProductCard';
 
-const INK = '#000000';
-const INK_SOFT = '#6B6B6B';
-const GOLD = '#C9A227';
-const GOLD_WASH = '#F6EFD9';
-const PAPER = '#FFFFFF';
+// Blush pink palette (matches the other pages)
+const ACCENT = '#C2185B';     // heart icon, button
+const SECONDARY = '#FFF0F5';  // loading skeletons
+const PAPER = '#FFFFFF';      // page background
+const INK = '#3D2932';        // main text
+const INK_SOFT = '#7A6670';   // secondary text on white
 const FONT_SERIF = "Georgia, 'Times New Roman', serif";
 
 export default function WishlistPage() {
@@ -52,7 +53,7 @@ export default function WishlistPage() {
   }, [wishlist]);
 
   return (
-    <div className="max-w-6xl mx-auto px-5 sm:px-8 py-10 sm:py-16 min-h-[60vh]" style={{ background: PAPER }}>
+    <div className="max-w-6xl mx-auto px-5 sm:px-8 py-10 sm:py-16 min-h-[60vh]" style={{ background: PAPER, color: INK }}>
       <div className="mb-10">
         <h1 className="text-[24px] sm:text-[28px]" style={{ fontFamily: FONT_SERIF, color: INK }}>
           My Wishlist
@@ -67,19 +68,19 @@ export default function WishlistPage() {
       {loading && (
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-10">
           {Array.from({ length: 8 }).map((_, i) => (
-            <div key={i} className="aspect-[3/4]" style={{ background: GOLD_WASH, borderRadius: '4px' }} />
+            <div key={i} className="aspect-[3/4]" style={{ background: SECONDARY, borderRadius: '4px' }} />
           ))}
         </div>
       )}
 
       {!loading && products.length === 0 && (
         <div className="text-center py-20">
-          <Heart size={28} strokeWidth={1.5} className="mx-auto mb-3" style={{ color: GOLD }} />
+          <Heart size={28} strokeWidth={1.5} className="mx-auto mb-3" style={{ color: ACCENT }} />
           <p className="text-sm mb-5" style={{ color: INK_SOFT }}>Your wishlist is empty</p>
           <Link
             href="/"
             className="inline-block px-6 py-3 text-sm font-medium transition-opacity active:opacity-80"
-            style={{ background: INK, color: GOLD, border: `1px solid ${GOLD}`, borderRadius: '4px' }}
+            style={{ background: ACCENT, color: PAPER, border: `1px solid ${ACCENT}`, borderRadius: '4px' }}
           >
             Start Shopping
           </Link>

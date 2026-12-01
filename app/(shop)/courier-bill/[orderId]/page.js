@@ -5,13 +5,13 @@ import Settings from '@/models/Settings';
 import { formatINR } from '@/lib/utils';
 import PrintButton from '@/components/PrintButton';
 
-// White / black / gold theme
-const INK = '#0A0A0A';
-const INK_SOFT = '#5A5A5A';
-const GOLD = '#C9A227';
-const GOLD_DEEP = '#A8861A'; // darker gold for text on white
-const GOLD_WASH = '#F7F0D8';
-const LINE = '#E8E2D0';
+// Rose / blush theme
+const PRIMARY = '#F4C2C2';
+const SECONDARY = '#FFF0F5';
+const ACCENT = '#C2185B';
+const INK = '#3D2932';
+const INK_SOFT = '#8A6F7B';   // softened tint of INK for secondary text
+const LINE = '#F4C2C2';       // borders use the primary blush
 const PAPER = '#FFFFFF';
 const FONT_SERIF = "'Playfair Display', Georgia, 'Times New Roman', serif";
 
@@ -36,19 +36,19 @@ export default async function CourierBillPage({ params }) {
   return (
     <div
       className="max-w-md mx-auto m-6 print:m-0 print:max-w-none"
-      style={{ background: PAPER, border: `1px solid ${LINE}`, borderTop: `4px solid ${INK}`, borderRadius: '4px', color: INK }}
+      style={{ background: PAPER, border: `1px solid ${LINE}`, borderTop: `4px solid ${ACCENT}`, borderRadius: '4px', color: INK }}
     >
       {/* Header */}
       <div
         className="flex justify-between items-center px-7 py-4"
-        style={{ borderBottom: `2px solid ${GOLD}` }}
+        style={{ borderBottom: `2px solid ${ACCENT}` }}
       >
         <h1 className="text-lg tracking-tight" style={{ fontFamily: FONT_SERIF, color: INK }}>
           Shipping Label
         </h1>
         <span
           className="text-[11px] font-mono px-2.5 py-1"
-          style={{ background: GOLD_WASH, color: INK, border: `1px solid ${GOLD}`, borderRadius: '2px' }}
+          style={{ background: SECONDARY, color: INK, border: `1px solid ${ACCENT}`, borderRadius: '2px' }}
         >
           {order.orderNumber}
         </span>
@@ -57,7 +57,7 @@ export default async function CourierBillPage({ params }) {
       <div className="px-7 pt-5 pb-7">
 
         {/* Deliver to: the main block, so it is the first thing the courier reads */}
-        <p className="text-xs font-medium mb-1.5" style={{ color: GOLD_DEEP }}>Deliver to</p>
+        <p className="text-xs font-medium mb-1.5" style={{ color: ACCENT }}>Deliver to</p>
         <div className="p-4" style={{ border: `1px solid ${INK}`, borderRadius: '3px' }}>
           <p className="text-base font-semibold" style={{ color: INK }}>{order.customer?.name}</p>
           <p className="text-sm mt-0.5 font-medium" style={{ color: INK }}>{order.customer?.phone}</p>
@@ -71,7 +71,7 @@ export default async function CourierBillPage({ params }) {
         </div>
 
         {/* From */}
-        <p className="text-xs font-medium mt-5 mb-1" style={{ color: GOLD_DEEP }}>Sent by</p>
+        <p className="text-xs font-medium mt-5 mb-1" style={{ color: ACCENT }}>Sent by</p>
         <p className="text-sm" style={{ color: INK }}>{settings?.storeName || 'Tirupur Clothing Hub'}</p>
         <p className="text-sm" style={{ color: INK_SOFT }}>{settings?.address || 'Tamil Nadu'}</p>
 
@@ -86,7 +86,7 @@ export default async function CourierBillPage({ params }) {
             {isCod ? (
               <span
                 className="font-semibold px-2.5 py-1"
-                style={{ background: GOLD_WASH, color: INK, border: `1px solid ${GOLD}`, borderRadius: '2px' }}
+                style={{ background: SECONDARY, color: INK, border: `1px solid ${ACCENT}`, borderRadius: '2px' }}
               >
                 COD - {formatINR(order.total)}
               </span>

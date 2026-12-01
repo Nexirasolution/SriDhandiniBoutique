@@ -4,16 +4,16 @@ import { memo, useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
-// Design tokens — shared black/white/gold system
-const INK = '#000000';
-const GOLD = '#C9A227';
+// Design tokens — shared blush pink system
+const ACCENT = '#C2185B';
 const PAPER = '#FFFFFF';
+const INK = '#3D2932';
 
 const AUTOPLAY_MS = 4500;
 
 // Static style objects: created once, not on every render
 const SECTION_STYLE = { background: PAPER };
-const ARROW_STYLE = { background: PAPER, color: INK, border: `1px solid ${GOLD}` };
+const ARROW_STYLE = { background: PAPER, color: ACCENT, border: `1px solid ${ACCENT}` };
 
 const Dot = memo(function Dot({ active, onSelect, index }) {
   return (
@@ -23,8 +23,8 @@ const Dot = memo(function Dot({ active, onSelect, index }) {
       style={{
         height: '3px',
         width: active ? '22px' : '10px',
-        background: active ? GOLD : 'rgba(255,255,255,0.7)',
-        boxShadow: active ? '0 0 0 1px rgba(0,0,0,0.25)' : '0 0 0 1px rgba(0,0,0,0.15)',
+        background: active ? ACCENT : 'rgba(255,255,255,0.8)',
+        boxShadow: active ? '0 0 0 1px rgba(255,255,255,0.6)' : '0 0 0 1px rgba(61,41,50,0.25)',
       }}
       aria-label={`Go to slide ${index + 1}`}
     />

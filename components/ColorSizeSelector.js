@@ -1,13 +1,14 @@
 'use client';
 
-// Design tokens — same black/white/gold system as the product page.
-const INK = '#000000';
-const INK_SOFT = '#6B6B6B';
-const GOLD = '#C9A227';
-const LINE = '#E8E8E8';
-const PAPER = '#FFFFFF';
-const GOLD_WASH = '#F6EFD9';
-const DISABLED = '#BDBDBD';
+// Design tokens — blush pink theme, same system as the cart and combo pages.
+const PRIMARY   = '#F4C2C2'; // blush pink (borders)
+const SECONDARY = '#FFF0F5'; // lavender blush (washes)
+const ACCENT    = '#C2185B'; // raspberry (selected states, highlights)
+const PAPER     = '#FFFFFF';
+const TEXT      = '#3D2932';
+const TEXT_SOFT = '#8C6E7A'; // muted TEXT for labels
+const LINE      = PRIMARY;
+const DISABLED  = '#C9B4BC'; // muted pink-grey for out-of-stock text
 
 function AddonSelector({ label, options, activeId, onChange, formatINR }) {
   if (!options?.length) return null;
@@ -15,7 +16,7 @@ function AddonSelector({ label, options, activeId, onChange, formatINR }) {
 
   return (
     <div>
-      <p className="text-sm mb-2.5" style={{ color: INK_SOFT }}>{label}</p>
+      <p className="text-sm mb-2.5" style={{ color: TEXT_SOFT }}>{label}</p>
       <div className="flex gap-2.5 flex-wrap">
         {/* Explicit "None" choice — covers "without pant" / "without shawl" */}
         <button
@@ -24,9 +25,9 @@ function AddonSelector({ label, options, activeId, onChange, formatINR }) {
           className="h-9 px-3 text-sm font-medium transition-colors"
           style={{
             borderRadius: '4px',
-            border: `1px solid ${!activeId ? INK : LINE}`,
-            background: !activeId ? INK : PAPER,
-            color: !activeId ? PAPER : INK,
+            border: `1px solid ${!activeId ? ACCENT : LINE}`,
+            background: !activeId ? ACCENT : PAPER,
+            color: !activeId ? PAPER : TEXT,
           }}
         >
           None
@@ -44,9 +45,9 @@ function AddonSelector({ label, options, activeId, onChange, formatINR }) {
               className="flex items-center gap-2 h-9 pl-1.5 pr-3 text-sm font-medium transition-colors"
               style={{
                 borderRadius: '4px',
-                border: `1px solid ${outOfStock ? LINE : isActive ? INK : LINE}`,
-                background: isActive ? INK : PAPER,
-                color: outOfStock ? DISABLED : isActive ? PAPER : INK,
+                border: `1px solid ${outOfStock ? LINE : isActive ? ACCENT : LINE}`,
+                background: isActive ? ACCENT : PAPER,
+                color: outOfStock ? DISABLED : isActive ? PAPER : TEXT,
                 textDecoration: outOfStock ? 'line-through' : 'none',
                 cursor: outOfStock ? 'not-allowed' : 'pointer',
               }}
@@ -54,7 +55,7 @@ function AddonSelector({ label, options, activeId, onChange, formatINR }) {
               {opt.image && (
                 <span
                   className="w-6 h-6 rounded-sm overflow-hidden shrink-0"
-                  style={{ background: GOLD_WASH }}
+                  style={{ background: SECONDARY }}
                 >
                   <img src={opt.image} alt="" className="w-full h-full object-cover" />
                 </span>
@@ -69,12 +70,12 @@ function AddonSelector({ label, options, activeId, onChange, formatINR }) {
       </div>
 
       {active?.image && (
-        <div className="mt-2.5 w-16 h-16 rounded-md overflow-hidden" style={{ background: GOLD_WASH }}>
+        <div className="mt-2.5 w-16 h-16 rounded-md overflow-hidden" style={{ background: SECONDARY }}>
           <img src={active.image} alt={active.name} className="w-full h-full object-cover" />
         </div>
       )}
       {active && active.stock > 0 && active.stock <= 5 && (
-        <p className="mt-2 text-xs font-medium" style={{ color: INK }}>
+        <p className="mt-2 text-xs font-medium" style={{ color: ACCENT }}>
           Only {active.stock} left in stock
         </p>
       )}
@@ -119,10 +120,10 @@ export default function ColorSizeSelector({
       {/* Color selector */}
       {hasColors && (
         <div>
-          <p className="text-sm mb-2.5" style={{ color: INK_SOFT }}>
+          <p className="text-sm mb-2.5" style={{ color: TEXT_SOFT }}>
             {isJewellery ? 'Material/Colour' : 'Color'}
             {' '}
-            <span className="font-medium" style={{ color: INK }}>{activeVariant?.color}</span>
+            <span className="font-medium" style={{ color: TEXT }}>{activeVariant?.color}</span>
           </p>
 
           <div className="flex gap-2.5 flex-wrap">
@@ -137,9 +138,9 @@ export default function ColorSizeSelector({
                   style={{
                     backgroundColor: v.colorHex || '#ccc',
                     transform: isActive ? 'scale(1.08)' : 'scale(1)',
-                    // Thin outline keeps white swatches visible; active gets a gold ring
+                    // Thin outline keeps white swatches visible; active gets an accent ring
                     boxShadow: isActive
-                      ? `0 0 0 2px ${PAPER}, 0 0 0 3.5px ${GOLD}`
+                      ? `0 0 0 2px ${PAPER}, 0 0 0 3.5px ${ACCENT}`
                       : `0 0 0 1px ${LINE}`,
                   }}
                 >
@@ -157,13 +158,13 @@ export default function ColorSizeSelector({
 
       {/* Jewellery attributes — plain labels separated by a dot, no chips */}
       {isJewellery && (activeVariant?.material || activeVariant?.purity || activeVariant?.weight > 0) && (
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm" style={{ color: INK_SOFT }}>
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm" style={{ color: TEXT_SOFT }}>
           {[activeVariant?.material, activeVariant?.purity, activeVariant?.weight > 0 ? `${activeVariant.weight}g` : null]
             .filter(Boolean)
             .map((label, i, arr) => (
               <span key={label} className="flex items-center gap-2">
-                <span style={{ color: INK }}>{label}</span>
-                {i < arr.length - 1 && <span style={{ color: LINE }}>·</span>}
+                <span style={{ color: TEXT }}>{label}</span>
+                {i < arr.length - 1 && <span style={{ color: PRIMARY }}>·</span>}
               </span>
             ))}
         </div>
@@ -171,7 +172,7 @@ export default function ColorSizeSelector({
 
       {/* Size selector */}
       <div>
-        <p className="text-sm mb-2.5" style={{ color: INK_SOFT }}>
+        <p className="text-sm mb-2.5" style={{ color: TEXT_SOFT }}>
           {isJewellery ? 'Ring/Bangle Size' : 'Size'}
         </p>
 
@@ -187,9 +188,9 @@ export default function ColorSizeSelector({
                 className="min-w-[40px] h-[36px] px-2.5 text-sm font-medium transition-colors"
                 style={{
                   borderRadius: '4px',
-                  border: `1px solid ${outOfStock ? LINE : active ? INK : LINE}`,
-                  background: active ? INK : PAPER,
-                  color: outOfStock ? DISABLED : active ? PAPER : INK,
+                  border: `1px solid ${outOfStock ? LINE : active ? ACCENT : LINE}`,
+                  background: active ? ACCENT : PAPER,
+                  color: outOfStock ? DISABLED : active ? PAPER : TEXT,
                   textDecoration: outOfStock ? 'line-through' : 'none',
                   cursor: outOfStock ? 'not-allowed' : 'pointer',
                 }}
@@ -201,7 +202,7 @@ export default function ColorSizeSelector({
         </div>
 
         {activeSize && sizeStock(activeSize) <= 5 && sizeStock(activeSize) > 0 && (
-          <p className="mt-2.5 text-xs font-medium" style={{ color: INK }}>
+          <p className="mt-2.5 text-xs font-medium" style={{ color: ACCENT }}>
             Only {sizeStock(activeSize)} left in stock
           </p>
         )}
@@ -214,7 +215,7 @@ export default function ColorSizeSelector({
             type="button"
             onClick={onViewSizeChart}
             className="mt-2.5 text-xs font-medium underline underline-offset-2"
-            style={{ color: INK_SOFT }}
+            style={{ color: ACCENT }}
           >
             View size chart{sizeChartImages.length > 1 ? ` (${sizeChartImages.length})` : ''}
           </button>
@@ -225,7 +226,7 @@ export default function ColorSizeSelector({
           picked one or more allowed options for this product. */}
       {hasSleeveOptions && (
         <div>
-          <p className="text-sm mb-2.5" style={{ color: INK_SOFT }}>Sleeve Type</p>
+          <p className="text-sm mb-2.5" style={{ color: TEXT_SOFT }}>Sleeve Type</p>
           <div className="flex gap-2 flex-wrap">
             {sleeveOptions.map((opt) => {
               const active = activeSleeve === opt;
@@ -236,9 +237,9 @@ export default function ColorSizeSelector({
                   className="h-[36px] px-3 text-sm font-medium transition-colors"
                   style={{
                     borderRadius: '4px',
-                    border: `1px solid ${active ? INK : LINE}`,
-                    background: active ? INK : PAPER,
-                    color: active ? PAPER : INK,
+                    border: `1px solid ${active ? ACCENT : LINE}`,
+                    background: active ? ACCENT : PAPER,
+                    color: active ? PAPER : TEXT,
                     cursor: 'pointer',
                   }}
                 >
@@ -253,7 +254,7 @@ export default function ColorSizeSelector({
       {/* Zip type selector — same pattern as sleeve type */}
       {hasZipOptions && (
         <div>
-          <p className="text-sm mb-2.5" style={{ color: INK_SOFT }}>Zip Type</p>
+          <p className="text-sm mb-2.5" style={{ color: TEXT_SOFT }}>Zip Type</p>
           <div className="flex gap-2 flex-wrap">
             {zipOptions.map((opt) => {
               const active = activeZip === opt;
@@ -264,9 +265,9 @@ export default function ColorSizeSelector({
                   className="h-[36px] px-3 text-sm font-medium transition-colors"
                   style={{
                     borderRadius: '4px',
-                    border: `1px solid ${active ? INK : LINE}`,
-                    background: active ? INK : PAPER,
-                    color: active ? PAPER : INK,
+                    border: `1px solid ${active ? ACCENT : LINE}`,
+                    background: active ? ACCENT : PAPER,
+                    color: active ? PAPER : TEXT,
                     cursor: 'pointer',
                   }}
                 >

@@ -14,21 +14,19 @@ import ColorSizeSelector from '@/components/ColorSizeSelector';
 import ProductCard from '@/components/ProductCard';
 import toast from 'react-hot-toast';
 
-// Typography: Fraunces for headlines, Inter for UI. Italic dropped (unused) = one less font file.
-// display: 'swap' shows text immediately with a fallback while the font loads.
+// Typography: Fraunces for headlines, Inter for UI.
 const display = Fraunces({ subsets: ['latin'], weight: ['400', '500'], style: ['normal'], variable: '--font-display', display: 'swap' });
 const body = Inter({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-body', display: 'swap' });
 
-// Design tokens: white, black and gold
-const PAPER = '#FFFFFF';
-const BLACK = '#000000';
-const GREY = '#5E5E5E';
-const NEUTRAL = '#8A8A8A';
-const LINE = '#E7E2D6';
-const GOLD = '#C9A24B';
-const GOLD_DEEP = '#8C6A12';
-const GOLD_BRIGHT = '#E0BC5F';
-const GOLD_LIGHT = '#FBF6E9';
+// Design tokens: blush pink theme
+const PRIMARY = '#F4C2C2';     // soft pink: badges, soft fills
+const SECONDARY = '#FFF0F5';   // lavender blush: image backdrops, tinted surfaces
+const ACCENT = '#C2185B';      // deep pink: CTAs, highlights, dividers
+const PAPER = '#FFFFFF';       // page background
+const INK = '#3D2932';         // main text
+const GREY = '#7A6670';        // secondary text (tint of INK)
+const NEUTRAL = '#A8979F';     // struck-through prices, muted text
+const LINE = '#F6DADA';        // soft hairlines (tint of PRIMARY)
 
 export default function ProductClient({ initialData }) {
   const router = useRouter();
@@ -84,7 +82,6 @@ export default function ProductClient({ initialData }) {
     });
   }
 
-  // Computed once per render (was called several times inside the JSX before)
   const cap = stockFor(activeSize, activePantId, activeShawlId);
   const capIsFinite = cap !== Infinity;
   const atMaxQty = !!activeSize && capIsFinite && qty >= cap;
@@ -189,17 +186,15 @@ export default function ProductClient({ initialData }) {
   }
 
   return (
-    <div className={`${body.className} ${display.variable}`} style={{ background: PAPER }}>
+    <div className={`${body.className} ${display.variable}`} style={{ background: PAPER, color: INK }}>
       <div className="max-w-5xl mx-auto px-5 sm:px-8 pt-4 sm:pt-16 pb-24 sm:pb-20">
         <div className="grid sm:grid-cols-2 gap-4 sm:gap-16">
 
           {/* ── Gallery ── */}
           <div className="sm:sticky sm:top-10 sm:self-start">
-            {/* Mobile: full-bleed (edge to edge) with the same 4:5 ratio as desktop, so the
-                photo is shown big instead of being cropped into a short strip. */}
             <div
               className="relative -mx-5 sm:mx-0 aspect-[4/5] overflow-hidden sm:rounded"
-              style={{ background: GOLD_LIGHT }}
+              style={{ background: SECONDARY }}
             >
               {images[activeImage] && (
                 <Image
@@ -212,7 +207,7 @@ export default function ProductClient({ initialData }) {
                 />
               )}
 
-              {/* Mobile like + share: floating on the photo (desktop has its own row below) */}
+              {/* Mobile like + share */}
               <div className="sm:hidden absolute top-3 right-3 flex flex-col gap-2 z-10">
                 <button
                   onClick={handleWishlist}
@@ -221,7 +216,7 @@ export default function ProductClient({ initialData }) {
                   className="w-9 h-9 flex items-center justify-center rounded-full active:scale-90 transition-transform"
                   style={{ background: 'rgba(255,255,255,0.92)' }}
                 >
-                  <Heart size={17} strokeWidth={1.75} fill={wished ? GOLD : 'none'} style={{ color: wished ? GOLD : BLACK }} />
+                  <Heart size={17} strokeWidth={1.75} fill={wished ? ACCENT : 'none'} style={{ color: wished ? ACCENT : INK }} />
                 </button>
                 <button
                   onClick={handleShare}
@@ -229,7 +224,7 @@ export default function ProductClient({ initialData }) {
                   className="w-9 h-9 flex items-center justify-center rounded-full active:scale-90 transition-transform"
                   style={{ background: 'rgba(255,255,255,0.92)' }}
                 >
-                  <Share2 size={16} strokeWidth={1.75} style={{ color: BLACK }} />
+                  <Share2 size={16} strokeWidth={1.75} style={{ color: INK }} />
                 </button>
               </div>
 
@@ -240,17 +235,20 @@ export default function ProductClient({ initialData }) {
                     className="absolute left-0 top-0 bottom-0 w-1/4 flex items-center justify-start pl-2 opacity-0 hover:opacity-100 transition-opacity"
                     aria-label="Previous image"
                   >
-                    <ChevronLeft size={18} strokeWidth={1.5} style={{ color: BLACK }} />
+                    <ChevronLeft size={18} strokeWidth={1.5} style={{ color: ACCENT }} />
                   </button>
                   <button
                     onClick={nextImage}
                     className="absolute right-0 top-0 bottom-0 w-1/4 flex items-center justify-end pr-2 opacity-0 hover:opacity-100 transition-opacity"
                     aria-label="Next image"
                   >
-                    <ChevronRight size={18} strokeWidth={1.5} style={{ color: BLACK }} />
+                    <ChevronRight size={18} strokeWidth={1.5} style={{ color: ACCENT }} />
                   </button>
 
-                  <div className="absolute bottom-3 right-3 text-[11px] font-medium tracking-wide" style={{ color: BLACK }}>
+                  <div
+                    className="absolute bottom-3 right-3 px-2 py-0.5 rounded-full text-[11px] font-medium tracking-wide"
+                    style={{ color: INK, background: 'rgba(255,240,245,0.9)' }}
+                  >
                     {String(activeImage + 1).padStart(2, '0')} / {String(images.length).padStart(2, '0')}
                   </div>
                 </>
@@ -266,9 +264,9 @@ export default function ProductClient({ initialData }) {
                     onClick={() => setActiveImage(i)}
                     className="relative w-12 h-[60px] overflow-hidden shrink-0 transition-opacity"
                     style={{
-                      opacity: i === activeImage ? 1 : 0.45,
+                      opacity: i === activeImage ? 1 : 0.5,
                       borderRadius: '3px',
-                      boxShadow: i === activeImage ? `inset 0 -2px 0 ${GOLD}` : 'none',
+                      boxShadow: i === activeImage ? `inset 0 -2px 0 ${ACCENT}` : 'none',
                     }}
                     aria-label={`Show image ${i + 1}`}
                   >
@@ -282,9 +280,9 @@ export default function ProductClient({ initialData }) {
               <button
                 onClick={handleWishlist}
                 className="flex items-center gap-1.5 text-xs font-medium"
-                style={{ color: wished ? GOLD_DEEP : GREY }}
+                style={{ color: wished ? ACCENT : GREY }}
               >
-                <Heart size={14} strokeWidth={1.5} fill={wished ? GOLD : 'none'} style={{ color: wished ? GOLD : undefined }} />
+                <Heart size={14} strokeWidth={1.5} fill={wished ? ACCENT : 'none'} style={{ color: wished ? ACCENT : undefined }} />
                 {wished ? 'Saved' : 'Save'}
               </button>
               <button onClick={handleShare} className="flex items-center gap-1.5 text-xs font-medium" style={{ color: GREY }}>
@@ -293,7 +291,7 @@ export default function ProductClient({ initialData }) {
               </button>
             </div>
 
-            {/* Videos: metadata only until played, so they don't compete with images for bandwidth */}
+            {/* Videos: metadata only until played */}
             {product.videos?.length > 0 && (
               <div className="mt-4 flex flex-col gap-3">
                 {product.videos.map((url) => (
@@ -304,7 +302,7 @@ export default function ProductClient({ initialData }) {
                     playsInline
                     preload="none"
                     className="w-full"
-                    style={{ borderRadius: '4px', background: GOLD_LIGHT }}
+                    style={{ borderRadius: '4px', background: SECONDARY }}
                   />
                 ))}
               </div>
@@ -314,14 +312,14 @@ export default function ProductClient({ initialData }) {
           {/* ── Details ── */}
           <div className="flex flex-col">
             {product.category?.name && (
-              <p className="text-[11px] font-medium uppercase tracking-[0.18em] mb-1.5 sm:mb-2" style={{ color: GOLD_DEEP }}>
+              <p className="text-[11px] font-medium uppercase tracking-[0.18em] mb-1.5 sm:mb-2" style={{ color: ACCENT }}>
                 {product.category.name}
               </p>
             )}
 
             <h1
               className={`${display.className} text-[20px] sm:text-[32px] leading-[1.15]`}
-              style={{ color: BLACK, fontWeight: 400, letterSpacing: '-0.01em' }}
+              style={{ color: INK, fontWeight: 400, letterSpacing: '-0.01em' }}
             >
               {product.name}
             </h1>
@@ -329,14 +327,14 @@ export default function ProductClient({ initialData }) {
             {product.isReadyToShip && (
               <span
                 className="inline-block mt-2 sm:mt-2.5 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide w-fit"
-                style={{ background: BLACK, color: GOLD_BRIGHT, borderRadius: '4px' }}
+                style={{ background: PRIMARY, color: INK, borderRadius: '4px' }}
               >
                 Ready to Ship
               </span>
             )}
 
             <div className="flex items-baseline gap-3 mt-3 sm:mt-6">
-              <span className={`${display.className} text-[22px] sm:text-[26px]`} style={{ color: BLACK, fontWeight: 500 }}>
+              <span className={`${display.className} text-[22px] sm:text-[26px]`} style={{ color: INK, fontWeight: 500 }}>
                 {formatINR(unitPrice)}
               </span>
               {unitCompareAtPrice > unitPrice && (
@@ -345,7 +343,7 @@ export default function ProductClient({ initialData }) {
                 </span>
               )}
               {discount > 0 && (
-                <span className="text-xs font-medium" style={{ color: GOLD_DEEP }}>
+                <span className="text-xs font-semibold" style={{ color: ACCENT }}>
                   {discount}% off
                 </span>
               )}
@@ -358,11 +356,11 @@ export default function ProductClient({ initialData }) {
 
             {product.fabric && (
               <p className="hidden sm:block text-sm mt-3" style={{ color: GREY }}>
-                Fabric <span style={{ color: BLACK }}>— {product.fabric}</span>
+                Fabric <span style={{ color: INK }}>— {product.fabric}</span>
               </p>
             )}
 
-            <div className="mt-4 pt-4 sm:mt-8 sm:pt-8" style={{ borderTop: `1px solid ${GOLD}` }}>
+            <div className="mt-4 pt-4 sm:mt-8 sm:pt-8" style={{ borderTop: `1px solid ${PRIMARY}` }}>
               <ColorSizeSelector
                 variants={product.variants}
                 activeVariant={activeVariant}
@@ -394,24 +392,24 @@ export default function ProductClient({ initialData }) {
                 <button
                   onClick={() => setQty((q) => Math.max(1, q - 1))}
                   className="text-base leading-none"
-                  style={{ color: BLACK }}
+                  style={{ color: INK }}
                   aria-label="Decrease quantity"
                 >
                   −
                 </button>
-                <span className="text-sm font-medium w-4 text-center" style={{ color: BLACK }}>{qty}</span>
+                <span className="text-sm font-medium w-4 text-center" style={{ color: INK }}>{qty}</span>
                 <button
                   onClick={() => setQty((q) => (cap > 0 && capIsFinite ? Math.min(cap, q + 1) : q + 1))}
                   disabled={atMaxQty}
                   className="text-base leading-none disabled:opacity-30 disabled:cursor-not-allowed"
-                  style={{ color: BLACK }}
+                  style={{ color: INK }}
                   aria-label="Increase quantity"
                 >
                   +
                 </button>
               </div>
               {lowStock && (
-                <span className="text-xs font-medium" style={{ color: GOLD_DEEP }}>Only {cap} left</span>
+                <span className="text-xs font-medium" style={{ color: ACCENT }}>Only {cap} left</span>
               )}
               {sizeOutOfStock && (
                 <span className="text-xs" style={{ color: GREY }}>Out of stock</span>
@@ -424,15 +422,15 @@ export default function ProductClient({ initialData }) {
                 onClick={handleBuyNow}
                 disabled={sizeOutOfStock}
                 className="w-full flex items-center justify-center gap-2 font-medium py-3.5 transition-opacity active:opacity-80 disabled:opacity-40 disabled:cursor-not-allowed"
-                style={{ background: BLACK, color: GOLD_BRIGHT, border: `1px solid ${BLACK}`, borderRadius: '4px' }}
+                style={{ background: ACCENT, color: PAPER, border: `1px solid ${ACCENT}`, borderRadius: '4px' }}
               >
-                <Zap size={16} fill={GOLD_BRIGHT} /> {sizeOutOfStock ? 'Out of Stock' : 'Buy Now'}
+                <Zap size={16} fill={PAPER} /> {sizeOutOfStock ? 'Out of Stock' : 'Buy Now'}
               </button>
               <button
                 onClick={handleAddToCart}
                 disabled={sizeOutOfStock}
                 className="w-full flex items-center justify-center gap-2 font-medium py-3.5 transition-opacity active:opacity-70 disabled:opacity-40 disabled:cursor-not-allowed"
-                style={{ border: `1px solid ${BLACK}`, color: BLACK, background: PAPER, borderRadius: '4px' }}
+                style={{ border: `1px solid ${ACCENT}`, color: ACCENT, background: SECONDARY, borderRadius: '4px' }}
               >
                 <ShoppingBag size={15} /> {sizeOutOfStock ? 'Out of Stock' : 'Add to Cart'}
               </button>
@@ -440,7 +438,7 @@ export default function ProductClient({ initialData }) {
 
             {product.description && (
               <div className="mt-6 pt-6 sm:mt-8 sm:pt-8 text-sm leading-relaxed" style={{ color: GREY, borderTop: `1px solid ${LINE}` }}>
-                <h3 className="text-[11px] font-medium uppercase tracking-[0.18em] mb-3" style={{ color: BLACK }}>
+                <h3 className="text-[11px] font-medium uppercase tracking-[0.18em] mb-3" style={{ color: INK }}>
                   Description
                 </h3>
                 <p>{product.description}</p>
@@ -451,15 +449,11 @@ export default function ProductClient({ initialData }) {
           </div>
         </div>
 
-        {/* Reviews section (and its image lightbox) is intentionally omitted while hidden.
-            Re-add it from your previous version when you turn reviews back on; the server
-            already returns `reviews` in initialData. */}
-
         {related?.length > 0 && (
           <div className="mt-20 sm:mt-28">
             <h2
               className="text-[11px] font-medium uppercase tracking-[0.18em] mb-8 pb-3"
-              style={{ color: BLACK, borderBottom: `1px solid ${GOLD}` }}
+              style={{ color: INK, borderBottom: `1px solid ${PRIMARY}` }}
             >
               You may also like
             </h2>
@@ -474,10 +468,10 @@ export default function ProductClient({ initialData }) {
       {mounted && createPortal(
         <div
           className="sm:hidden fixed bottom-0 left-0 right-0 flex items-center gap-3 px-5 py-3"
-          style={{ background: PAPER, borderTop: `1px solid ${GOLD}`, zIndex: 9999 }}
+          style={{ background: PAPER, borderTop: `1px solid ${PRIMARY}`, zIndex: 9999 }}
         >
           <div className="shrink-0">
-            <p className="text-base font-medium leading-none" style={{ color: BLACK }}>
+            <p className="text-base font-medium leading-none" style={{ color: INK }}>
               {formatINR(unitPrice)}
             </p>
             {unitCompareAtPrice > unitPrice && (
@@ -490,7 +484,7 @@ export default function ProductClient({ initialData }) {
             onClick={handleAddToCart}
             disabled={sizeOutOfStock}
             className="flex-1 flex items-center justify-center gap-1.5 font-medium py-2.5 text-sm disabled:opacity-40"
-            style={{ border: `1px solid ${BLACK}`, color: BLACK, background: PAPER, borderRadius: '4px' }}
+            style={{ border: `1px solid ${ACCENT}`, color: ACCENT, background: SECONDARY, borderRadius: '4px' }}
           >
             <ShoppingBag size={15} /> Cart
           </button>
@@ -498,9 +492,9 @@ export default function ProductClient({ initialData }) {
             onClick={handleBuyNow}
             disabled={sizeOutOfStock}
             className="flex-1 flex items-center justify-center gap-1.5 font-medium py-2.5 text-sm disabled:opacity-40"
-            style={{ background: BLACK, color: GOLD_BRIGHT, border: `1px solid ${BLACK}`, borderRadius: '4px' }}
+            style={{ background: ACCENT, color: PAPER, border: `1px solid ${ACCENT}`, borderRadius: '4px' }}
           >
-            <Zap size={15} fill={GOLD_BRIGHT} /> {sizeOutOfStock ? 'Sold out' : 'Buy now'}
+            <Zap size={15} fill={PAPER} /> {sizeOutOfStock ? 'Sold out' : 'Buy now'}
           </button>
         </div>,
         document.body
@@ -511,13 +505,13 @@ export default function ProductClient({ initialData }) {
         <div
           onClick={() => setSizeChartOpen(false)}
           className="fixed inset-0 flex items-center justify-center p-6"
-          style={{ background: 'rgba(0,0,0,0.88)', zIndex: 10000 }}
+          style={{ background: 'rgba(61,41,50,0.85)', zIndex: 10000 }}
         >
           <div className="relative w-full max-w-md" onClick={(e) => e.stopPropagation()}>
             <button
               onClick={() => setSizeChartOpen(false)}
               className="absolute -top-11 right-0 sm:-top-2 sm:-right-11 w-9 h-9 flex items-center justify-center rounded-full"
-              style={{ background: 'rgba(255,255,255,0.15)', color: PAPER }}
+              style={{ background: 'rgba(255,255,255,0.18)', color: PAPER }}
               aria-label="Close size chart"
             >
               <X size={20} />
@@ -539,17 +533,17 @@ export default function ProductClient({ initialData }) {
                     className="absolute left-0 top-0 bottom-0 w-1/4 flex items-center justify-start pl-2"
                     aria-label="Previous size chart image"
                   >
-                    <ChevronLeft size={22} strokeWidth={1.5} style={{ color: BLACK }} />
+                    <ChevronLeft size={22} strokeWidth={1.5} style={{ color: ACCENT }} />
                   </button>
                   <button
                     onClick={nextSizeChart}
                     className="absolute right-0 top-0 bottom-0 w-1/4 flex items-center justify-end pr-2"
                     aria-label="Next size chart image"
                   >
-                    <ChevronRight size={22} strokeWidth={1.5} style={{ color: BLACK }} />
+                    <ChevronRight size={22} strokeWidth={1.5} style={{ color: ACCENT }} />
                   </button>
 
-                  <div className="absolute bottom-3 right-3 text-[11px] font-medium tracking-wide" style={{ color: BLACK }}>
+                  <div className="absolute bottom-3 right-3 text-[11px] font-medium tracking-wide" style={{ color: INK }}>
                     {String(sizeChartIndex + 1).padStart(2, '0')} / {String(sizeChartImages.length).padStart(2, '0')}
                   </div>
                 </>

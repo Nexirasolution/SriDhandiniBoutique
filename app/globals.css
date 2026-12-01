@@ -6,12 +6,19 @@
   --font-display: 'Poppins', sans-serif;
   --font-body: 'Poppins', sans-serif;
 
-  /* Brand Colors — white + peach minimalist */
-  --brand-peach: #D9946A;
-  --brand-peach-dark: #C17F55;
-  --brand-peach-light: #FBE8D9;
-  --brand-border: #EEE3DA;
-  --brand-ink: #241B21;
+  /* Brand Colors — blush pink theme */
+  --brand-primary: #F4C2C2;      /* soft pink */
+  --brand-secondary: #FFF0F5;    /* lavender blush */
+  --brand-accent: #C2185B;       /* deep pink */
+  --brand-accent-dark: #A3134A;  /* hover state for accent */
+  --brand-border: #F6DADA;       /* soft hairlines (tint of primary) */
+  --brand-ink: #3D2932;          /* main text */
+
+  /* Legacy aliases — existing components that still reference the old
+     peach variable names keep working and pick up the new palette. */
+  --brand-peach: var(--brand-accent);
+  --brand-peach-dark: var(--brand-accent-dark);
+  --brand-peach-light: var(--brand-secondary);
 }
 
 html {
@@ -27,28 +34,28 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Scrollbar — peach thumb on white track */
+/* Scrollbar — pink thumb on blush track */
 ::-webkit-scrollbar {
   height: 6px;
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #fafafa;
+  background: var(--brand-secondary);
 }
 ::-webkit-scrollbar-thumb {
-  background: #D9946A99;
+  background: var(--brand-primary);
   border-radius: 10px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--brand-peach);
+  background: var(--brand-accent);
 }
 
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-/* Primary button — solid peach, flat minimalist radius */
+/* Primary button — solid deep pink, flat minimalist radius */
 .btn-primary {
-  background: var(--brand-peach);
+  background: var(--brand-accent);
   color: #fff;
   font-weight: 500;
   border-radius: 4px;
@@ -59,7 +66,7 @@ body {
   cursor: pointer;
 }
 .btn-primary:hover {
-  background: var(--brand-peach-dark);
+  background: var(--brand-accent-dark);
 }
 .btn-primary:disabled {
   opacity: 0.5;
@@ -80,15 +87,15 @@ body {
   cursor: pointer;
 }
 .btn-secondary:hover {
-  background: var(--brand-peach-light);
-  border-color: var(--brand-peach);
+  background: var(--brand-secondary);
+  border-color: var(--brand-primary);
 }
 
-/* Outline button — ink border, flips to solid ink on hover so it reads
-   as a clear secondary action without competing with the peach accent */
+/* Outline button — accent border, flips to solid accent on hover so it
+   reads as a clear secondary action next to the primary button */
 .btn-outline {
-  border: 1px solid var(--brand-ink);
-  color: var(--brand-ink);
+  border: 1px solid var(--brand-accent);
+  color: var(--brand-accent);
   font-weight: 500;
   border-radius: 4px;
   padding: 0.65rem 1.5rem;
@@ -98,14 +105,14 @@ body {
   cursor: pointer;
 }
 .btn-outline:hover {
-  background: var(--brand-ink);
+  background: var(--brand-accent);
   color: #fff;
 }
 
-/* Soft secondary button (peach-wash fill) */
+/* Soft secondary button (blush fill) */
 .btn-gold {
-  background: var(--brand-peach-light);
-  color: var(--brand-peach-dark);
+  background: var(--brand-secondary);
+  color: var(--brand-accent);
   font-weight: 600;
   border-radius: 4px;
   padding: 0.7rem 1.6rem;
@@ -115,7 +122,7 @@ body {
   cursor: pointer;
 }
 .btn-gold:hover {
-  background: var(--brand-border);
+  background: var(--brand-primary);
 }
 
 /* Section title */
@@ -130,18 +137,18 @@ body {
 .card-soft {
   background: #fff;
   border-radius: 6px;
-  border: 1px solid #f0f0f0;
+  border: 1px solid var(--brand-border);
   box-shadow: none;
   transition: border-color 0.15s ease;
 }
 .card-soft:hover {
-  border-color: var(--brand-border);
+  border-color: var(--brand-primary);
 }
 
 /* Subtle divider — use as <div class="gold-divider"> */
 .gold-divider {
   height: 1px;
-  background: #f0f0f0;
+  background: var(--brand-border);
   margin: 0.75rem 0;
 }
 

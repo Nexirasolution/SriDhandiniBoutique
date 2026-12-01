@@ -7,21 +7,20 @@ import toast from 'react-hot-toast';
 import { useCart, cartKey } from '@/components/CartContext';
 import { formatINR } from '@/lib/utils';
 
-// White / black / gold theme
-const INK = '#0A0A0A';
-const INK_SOFT = '#5A5A5A';
-const GOLD = '#C9A227';
-const GOLD_DEEP = '#A8861A'; // darker gold for text on white (readable)
-const GOLD_WASH = '#F7F0D8';
-const SURFACE = '#FAF8F3';
-const LINE = '#E8E2D0';
+// Rose / blush theme
+const PRIMARY = '#F4C2C2';
+const SECONDARY = '#FFF0F5';
+const ACCENT = '#C2185B';
+const INK = '#3D2932';
+const INK_SOFT = '#8A6F7B';   // softened tint of INK for secondary text
+const LINE = '#F4C2C2';       // borders use the primary blush
 const PAPER = '#FFFFFF';
 const FONT_SERIF = "'Playfair Display', Georgia, 'Times New Roman', serif";
 
 const inputClass =
-  'w-full text-sm outline-none transition-colors px-3.5 py-2.5 bg-white text-[#0A0A0A] ' +
-  'border border-[#E8E2D0] rounded-[3px] placeholder:text-[#8A8A8A] ' +
-  'focus:border-[#C9A227] focus:ring-1 focus:ring-[#C9A227]';
+  'w-full text-sm outline-none transition-colors px-3.5 py-2.5 bg-white text-[#3D2932] ' +
+  'border border-[#F4C2C2] rounded-[3px] placeholder:text-[#A38B96] ' +
+  'focus:border-[#C2185B] focus:ring-1 focus:ring-[#C2185B]';
 
 const sectionHeadClass = 'text-lg mb-4';
 
@@ -208,7 +207,7 @@ export default function CheckoutPage() {
           name: 'Sri Dhandhni Boutique',
           order_id: orderData.order.id,
           prefill: { name: form.name, contact: form.phone, email: form.email },
-          theme: { color: '#0A0A0A' },
+          theme: { color: ACCENT },
           handler: async function (response) {
             // Fast path — if this fails or never runs, the webhook creates
             // the same order server-side. /api/orders is idempotent on
@@ -286,14 +285,14 @@ export default function CheckoutPage() {
       <h1 className="text-[24px] sm:text-[28px]" style={{ fontFamily: FONT_SERIF, color: INK }}>
         Checkout
       </h1>
-      <div className="mt-3 mb-8 h-[2px] w-12" style={{ background: GOLD }} />
+      <div className="mt-3 mb-8 h-[2px] w-12" style={{ background: ACCENT }} />
 
       {showFreeShippingBanner && (
         <div
           className="text-sm py-3 px-4 mb-8"
-          style={{ background: GOLD_WASH, color: INK, border: `1px solid ${LINE}`, borderLeft: `3px solid ${GOLD}`, borderRadius: '3px' }}
+          style={{ background: SECONDARY, color: INK, border: `1px solid ${LINE}`, borderLeft: `3px solid ${ACCENT}`, borderRadius: '3px' }}
         >
-          Add <strong style={{ color: GOLD_DEEP }}>{formatINR(amountToFreeShipping)}</strong> more to get{' '}
+          Add <strong style={{ color: ACCENT }}>{formatINR(amountToFreeShipping)}</strong> more to get{' '}
           <strong>free shipping</strong>
         </div>
       )}
@@ -348,7 +347,7 @@ export default function CheckoutPage() {
         {/* ── Right: summary card (sticky on desktop) ───────────── */}
         <aside
           className="p-5 sm:p-6 md:sticky md:top-6"
-          style={{ background: SURFACE, border: `1px solid ${LINE}`, borderTop: `3px solid ${GOLD}`, borderRadius: '3px' }}
+          style={{ background: SECONDARY, border: `1px solid ${LINE}`, borderTop: `3px solid ${ACCENT}`, borderRadius: '3px' }}
         >
           <h2 className={sectionHeadClass} style={{ fontFamily: FONT_SERIF, color: INK }}>Order summary</h2>
 
@@ -373,8 +372,8 @@ export default function CheckoutPage() {
             />
             <button
               onClick={applyCoupon}
-              className="px-4 text-sm shrink-0 transition-colors hover:bg-[#F7F0D8]"
-              style={{ border: `1px solid ${GOLD}`, color: GOLD_DEEP, background: PAPER, borderRadius: '3px' }}
+              className="px-4 text-sm shrink-0 transition-colors hover:bg-[#FFF0F5]"
+              style={{ border: `1px solid ${ACCENT}`, color: ACCENT, background: PAPER, borderRadius: '3px' }}
             >
               Apply
             </button>
@@ -388,7 +387,7 @@ export default function CheckoutPage() {
               <span>{formatINR(subtotal)}</span>
             </div>
             {discount > 0 && (
-              <div className="flex justify-between" style={{ color: GOLD_DEEP }}>
+              <div className="flex justify-between" style={{ color: ACCENT }}>
                 <span>Discount</span>
                 <span>−{formatINR(discount)}</span>
               </div>
@@ -399,7 +398,7 @@ export default function CheckoutPage() {
                 {shippingLoading
                   ? <span style={{ opacity: 0.6 }}>Calculating…</span>
                   : shipping === 0
-                    ? <span style={{ color: GOLD_DEEP, fontWeight: 500 }}>Free</span>
+                    ? <span style={{ color: ACCENT, fontWeight: 500 }}>Free</span>
                     : shipping !== null
                       ? formatINR(shipping)
                       : <span style={{ opacity: 0.6 }}>—</span>
@@ -421,7 +420,7 @@ export default function CheckoutPage() {
               style={{
                 color: INK,
                 background: PAPER,
-                border: `1px solid ${paymentMethod === 'razorpay' ? GOLD : LINE}`,
+                border: `1px solid ${paymentMethod === 'razorpay' ? ACCENT : LINE}`,
                 borderRadius: '3px',
               }}
             >
@@ -430,7 +429,7 @@ export default function CheckoutPage() {
                 checked={paymentMethod === 'razorpay'}
                 onChange={() => setPaymentMethod('razorpay')}
                 className="w-4 h-4"
-                style={{ accentColor: INK }}
+                style={{ accentColor: ACCENT }}
               />
               Pay Online (Cards / UPI / Netbanking)
             </label>
@@ -440,10 +439,10 @@ export default function CheckoutPage() {
             onClick={placeOrder}
             disabled={placeOrderDisabled}
             className="w-full mt-6 py-3.5 text-sm font-medium rounded-[4px] border transition-colors
-                       bg-[#0A0A0A] text-white border-[#0A0A0A]
-                       hover:bg-[#C9A227] hover:border-[#C9A227] hover:text-[#0A0A0A]
-                       disabled:bg-[#D9D9D9] disabled:border-[#D9D9D9] disabled:text-[#7A7A7A] disabled:cursor-not-allowed
-                       focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9A227]"
+                       bg-[#C2185B] text-white border-[#C2185B]
+                       hover:bg-[#A3144A] hover:border-[#A3144A]
+                       disabled:bg-[#EADDE3] disabled:border-[#EADDE3] disabled:text-[#8A6F7B] disabled:cursor-not-allowed
+                       focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C2185B]"
           >
             {submitting
               ? (checkingStock ? 'Checking stock…' : 'Placing Order…')

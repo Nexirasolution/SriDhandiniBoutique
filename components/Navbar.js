@@ -9,18 +9,18 @@ import { useCart } from './CartContext';
 import { useWishlist } from './WhishlistContext';
 import CouponMarquee from './CouponMarquee';
 
-// Black navbar palette.
-const BG = '#000000';          // navbar / mobile menu background
-const TEXT = '#FFFFFF';        // primary text and icons
-const TEXT_SOFT = '#A3A3A3';   // secondary text (subcategories)
-const GOLD = '#C9A227';        // accent (underlines, badges, top border)
-const LINE = '#2A2A2A';        // dividers and icon-button borders
-const BADGE_TEXT = '#000000';  // dark text on the gold count badges
+// Blush pink navbar palette.
+const BG = '#FFFFFF';          // navbar / mobile menu background
+const TEXT = '#3D2932';        // primary text and icons
+const TEXT_SOFT = '#8C6E7A';   // secondary text (subcategories)
+const ACCENT = '#C2185B';      // accent (underlines, badges, top border)
+const LINE = '#F4C2C2';        // dividers and icon-button borders
+const BADGE_TEXT = '#FFFFFF';  // light text on the raspberry count badges
 
-// Hover/active states use a gold underline.
+// Hover/active states use a raspberry underline.
 function underlineOn(el) {
   el.style.textDecoration = 'underline';
-  el.style.textDecorationColor = GOLD;
+  el.style.textDecorationColor = ACCENT;
   el.style.textUnderlineOffset = '4px';
 }
 function underlineOff(el) {
@@ -133,7 +133,7 @@ export default function Navbar() {
                     style={{
                       color: TEXT,
                       textDecoration: shopOpen ? 'underline' : 'none',
-                      textDecorationColor: GOLD,
+                      textDecorationColor: ACCENT,
                       textDecorationThickness: '2px',
                       textUnderlineOffset: '6px',
                     }}
@@ -144,7 +144,7 @@ export default function Navbar() {
                   {shopOpen && categories.length > 0 && (
                     <div className="absolute left-0 top-full pt-5" style={{ width: '560px' }}>
                       <div
-                        style={{ background: BG, borderTop: `1px solid ${GOLD}`, border: `1px solid ${LINE}`, borderTopColor: GOLD }}
+                        style={{ background: BG, borderTop: `1px solid ${ACCENT}`, border: `1px solid ${LINE}`, borderTopColor: ACCENT }}
                         className="py-6 px-6 max-h-[70vh] overflow-y-auto"
                       >
                         <div className="[column-count:3] gap-8">
@@ -170,7 +170,7 @@ export default function Navbar() {
                                       onClick={() => setShopOpen(false)}
                                       className="py-1 text-[12px] tracking-wide transition-colors"
                                       style={{ color: TEXT_SOFT }}
-                                      onMouseEnter={(e) => (e.currentTarget.style.color = TEXT)}
+                                      onMouseEnter={(e) => (e.currentTarget.style.color = ACCENT)}
                                       onMouseLeave={(e) => (e.currentTarget.style.color = TEXT_SOFT)}
                                     >
                                       {sub.name}
@@ -215,7 +215,7 @@ export default function Navbar() {
                 {wishlistCount > 0 && (
                   <span
                     className="absolute -top-1 -right-1 text-[8px] sm:text-[9px] font-semibold rounded-full w-[14px] h-[14px] sm:w-[16px] sm:h-[16px] flex items-center justify-center"
-                    style={{ background: GOLD, color: BADGE_TEXT }}
+                    style={{ background: ACCENT, color: BADGE_TEXT }}
                   >
                     {wishlistCount > 9 ? '9+' : wishlistCount}
                   </span>
@@ -241,7 +241,7 @@ export default function Navbar() {
                 {count > 0 && (
                   <span
                     className="absolute -top-1 -right-1 text-[8px] sm:text-[9px] font-semibold rounded-full w-[14px] h-[14px] sm:w-[16px] sm:h-[16px] flex items-center justify-center"
-                    style={{ background: GOLD, color: BADGE_TEXT }}
+                    style={{ background: ACCENT, color: BADGE_TEXT }}
                   >
                     {count > 9 ? '9+' : count}
                   </span>
@@ -405,7 +405,7 @@ export default function Navbar() {
               {wishlistCount > 0 && (
                 <span
                   className="text-[10px] font-semibold rounded-full min-w-[18px] h-[18px] flex items-center justify-center px-1"
-                  style={{ background: GOLD, color: BADGE_TEXT }}
+                  style={{ background: ACCENT, color: BADGE_TEXT }}
                 >
                   {wishlistCount > 9 ? '9+' : wishlistCount}
                 </span>
@@ -425,7 +425,7 @@ export default function Navbar() {
               {count > 0 && (
                 <span
                   className="text-[10px] font-semibold rounded-full min-w-[18px] h-[18px] flex items-center justify-center px-1"
-                  style={{ background: GOLD, color: BADGE_TEXT }}
+                  style={{ background: ACCENT, color: BADGE_TEXT }}
                 >
                   {count > 9 ? '9+' : count}
                 </span>

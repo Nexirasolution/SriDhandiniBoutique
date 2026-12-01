@@ -1,8 +1,12 @@
 import Link from 'next/link';
 
-const INK = '#000000';
-const GOLD = '#C9A227';
-const LINE = '#E8E8E8';
+// Blush pink theme tokens
+const PRIMARY   = '#F4C2C2';
+const ACCENT    = '#C2185B';
+const PAPER     = '#FFFFFF';
+const TEXT      = '#3D2932';
+const TEXT_SOFT = '#8C6E7A';
+const LINE      = PRIMARY;
 
 function getPageNumbers(current, total) {
   const delta = 1;
@@ -39,9 +43,9 @@ export default function Pagination({ currentPage, totalPages, basePath }) {
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 9999,
-    color: isActive ? GOLD : INK,
-    background: isActive ? INK : 'transparent',
-    border: isActive ? `1px solid ${GOLD}` : `1px solid ${LINE}`,
+    color: isActive ? PAPER : TEXT,
+    background: isActive ? ACCENT : 'transparent',
+    border: isActive ? `1px solid ${ACCENT}` : `1px solid ${LINE}`,
   });
 
   return (
@@ -60,7 +64,7 @@ export default function Pagination({ currentPage, totalPages, basePath }) {
       {/* Page numbers */}
       {pageNumbers.map((p, idx) =>
         p === '...' ? (
-          <span key={`ellipsis-${idx}`} className="text-sm text-neutral-300 px-1">
+          <span key={`ellipsis-${idx}`} className="text-sm px-1" style={{ color: TEXT_SOFT }}>
             …
           </span>
         ) : (

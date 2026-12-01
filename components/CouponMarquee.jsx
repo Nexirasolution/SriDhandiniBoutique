@@ -4,11 +4,11 @@ import { useEffect, useState } from 'react';
 import { Tag, Truck } from 'lucide-react';
 
 // Same tokens as Navbar — keep these two in sync if you tweak the palette.
-// White announcement bar with gold text.
-const BAR = '#FFFFFF';
-const GOLD = '#A8861A'; // deeper gold so it stays readable on white
-const GOLD_FAINT = 'rgba(168, 134, 26, 0.7)';
-const BORDER = 'rgba(168, 134, 26, 0.25)';
+// Blush announcement bar with raspberry text.
+const BAR = '#FFF0F5';                    // secondary — lavender blush
+const ACCENT = '#C2185B';                 // raspberry text/icons (readable on the blush bar)
+const ACCENT_FAINT = 'rgba(194, 24, 91, 0.65)';
+const BORDER = '#F4C2C2';                 // primary — blush pink
 
 // A quiet serif, matched to the wordmark used elsewhere on the site,
 // so the marquee reads as part of the same brand rather than generic UI text.
@@ -58,29 +58,29 @@ export default function CouponMarquee() {
           <span
             key={i}
             className="inline-flex items-center gap-2 mx-8 text-[12px] tracking-[0.3px]"
-            style={{ color: GOLD, fontFamily: FONT }}
+            style={{ color: ACCENT, fontFamily: FONT }}
           >
-            {i > 0 && <span className="mr-4" style={{ color: GOLD_FAINT }}>—</span>}
+            {i > 0 && <span className="mr-4" style={{ color: ACCENT_FAINT }}>—</span>}
 
             {c.type === 'freeshipping' ? (
               <>
-                <Truck size={12} strokeWidth={1.25} className="shrink-0" style={{ color: GOLD }} />
+                <Truck size={12} strokeWidth={1.25} className="shrink-0" style={{ color: ACCENT }} />
                 Free shipping on orders above ₹{c.minOrderValue}
               </>
             ) : (
               <>
-                <Tag size={12} strokeWidth={1.25} className="shrink-0" style={{ color: GOLD }} />
+                <Tag size={12} strokeWidth={1.25} className="shrink-0" style={{ color: ACCENT }} />
                 Use{' '}
                 <span
                   className="italic px-1.5"
-                  style={{ color: GOLD, borderBottom: `1px solid ${GOLD}` }}
+                  style={{ color: ACCENT, borderBottom: `1px solid ${ACCENT}` }}
                 >
                   {c.code}
                 </span>
                 {' '}for{' '}
                 {c.type === 'percent' ? `${c.value}% off` : `₹${c.value} off`}
                 {c.minOrderValue > 0 && (
-                  <span style={{ color: GOLD_FAINT }}> on orders above ₹{c.minOrderValue}</span>
+                  <span style={{ color: ACCENT_FAINT }}> on orders above ₹{c.minOrderValue}</span>
                 )}
               </>
             )}

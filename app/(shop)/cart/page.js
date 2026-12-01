@@ -6,14 +6,14 @@ import { useCart, cartKey } from '@/components/CartContext';
 import { formatINR } from '@/lib/utils';
 import { Trash2, ShoppingBag } from 'lucide-react';
 
-// White / black / gold theme
-const INK = '#0A0A0A';
-const INK_SOFT = '#5A5A5A';
-const GOLD = '#C9A227';
-const GOLD_DEEP = '#A8861A'; // darker gold for text on white (better readability)
-const GOLD_WASH = '#F7F0D8';
-const LINE = '#E8E2D0';
+// Rose / blush theme
+const PRIMARY = '#F4C2C2';
+const SECONDARY = '#FFF0F5';
+const ACCENT = '#C2185B';
 const PAPER = '#FFFFFF';
+const INK = '#3D2932';
+const INK_SOFT = '#8A6F7B';   // softened tint of INK for secondary text
+const LINE = '#F4C2C2';       // borders use the primary blush
 const FONT_SERIF = "'Playfair Display', Georgia, 'Times New Roman', serif";
 
 export default function CartPage() {
@@ -22,13 +22,18 @@ export default function CartPage() {
   if (items.length === 0) {
     return (
       <div className="max-w-md mx-auto px-5 py-24 text-center" style={{ background: PAPER }}>
-        <ShoppingBag size={28} strokeWidth={1.5} className="mx-auto mb-4" style={{ color: GOLD }} />
+        <div
+          className="mx-auto mb-5 flex items-center justify-center w-16 h-16 rounded-full"
+          style={{ background: SECONDARY }}
+        >
+          <ShoppingBag size={28} strokeWidth={1.5} style={{ color: ACCENT }} />
+        </div>
         <p className="text-[15px] mb-1" style={{ color: INK, fontFamily: FONT_SERIF }}>Your cart is empty</p>
         <p className="text-sm mb-7" style={{ color: INK_SOFT }}>Add something beautiful from our collection.</p>
         <Link
           href="/"
-          className="inline-block px-6 py-3 text-sm font-medium transition-colors hover:bg-[#C9A227] hover:text-[#0A0A0A] active:opacity-80"
-          style={{ background: INK, color: PAPER, borderRadius: '4px' }}
+          className="inline-block px-6 py-3 text-sm font-medium transition-colors hover:bg-[#A3144A] active:opacity-80"
+          style={{ background: ACCENT, color: PAPER, borderRadius: '4px' }}
         >
           Continue Shopping
         </Link>
@@ -41,7 +46,7 @@ export default function CartPage() {
       <h1 className="text-[24px] sm:text-[28px]" style={{ fontFamily: FONT_SERIF, color: INK }}>
         Your Cart
       </h1>
-      <div className="mt-3 mb-8 h-[2px] w-12" style={{ background: GOLD }} />
+      <div className="mt-3 mb-8 h-[2px] w-12" style={{ background: ACCENT }} />
 
       <div className="space-y-0">
         {items.map((item, idx) => {
@@ -55,7 +60,7 @@ export default function CartPage() {
               {/* Product image */}
               <div
                 className="relative shrink-0 w-16 h-20 sm:w-20 sm:h-24 overflow-hidden"
-                style={{ background: GOLD_WASH, border: `1px solid ${LINE}`, borderRadius: '3px' }}
+                style={{ background: SECONDARY, border: `1px solid ${LINE}`, borderRadius: '3px' }}
               >
                 <Image src={item.image || '/placeholder.png'} alt={item.name} fill className="object-cover" />
               </div>
@@ -66,14 +71,14 @@ export default function CartPage() {
                 <p className="text-xs mt-1" style={{ color: INK_SOFT }}>
                   Color: {item.color} &nbsp;·&nbsp; Size: {item.size}
                 </p>
-                <p className="text-sm mt-1.5 font-medium" style={{ color: GOLD_DEEP }}>{formatINR(item.price)}</p>
+                <p className="text-sm mt-1.5 font-medium" style={{ color: ACCENT }}>{formatINR(item.price)}</p>
 
                 {/* Qty controls + remove */}
                 <div className="flex items-center gap-4 mt-3">
                   <div className="flex items-center" style={{ border: `1px solid ${LINE}`, borderRadius: '3px' }}>
                     <button
                       onClick={() => updateQty(key, item.qty - 1)}
-                      className="px-2.5 py-1 text-sm transition-colors hover:bg-[#F7F0D8] active:opacity-60"
+                      className="px-2.5 py-1 text-sm transition-colors hover:bg-[#FFF0F5] active:opacity-60"
                       style={{ color: INK }}
                       aria-label="Decrease quantity"
                     >
@@ -84,7 +89,7 @@ export default function CartPage() {
                     </span>
                     <button
                       onClick={() => updateQty(key, item.qty + 1)}
-                      className="px-2.5 py-1 text-sm transition-colors hover:bg-[#F7F0D8] active:opacity-60"
+                      className="px-2.5 py-1 text-sm transition-colors hover:bg-[#FFF0F5] active:opacity-60"
                       style={{ color: INK }}
                       aria-label="Increase quantity"
                     >
@@ -94,7 +99,7 @@ export default function CartPage() {
 
                   <button
                     onClick={() => removeItem(key)}
-                    className="transition-colors hover:text-[#0A0A0A] active:opacity-60"
+                    className="transition-colors hover:text-[#C2185B] active:opacity-60"
                     style={{ color: INK_SOFT }}
                     aria-label="Remove item"
                   >
@@ -121,8 +126,8 @@ export default function CartPage() {
       {/* Checkout CTA */}
       <Link
         href="/checkout"
-        className="block w-full text-center mt-6 py-3.5 text-sm font-medium transition-colors hover:bg-[#C9A227] hover:text-[#0A0A0A] active:opacity-80"
-        style={{ background: INK, color: PAPER, borderRadius: '4px', border: `1px solid ${INK}` }}
+        className="block w-full text-center mt-6 py-3.5 text-sm font-medium transition-colors hover:bg-[#A3144A] active:opacity-80"
+        style={{ background: ACCENT, color: PAPER, borderRadius: '4px', border: `1px solid ${ACCENT}` }}
       >
         Proceed to Checkout
       </Link>

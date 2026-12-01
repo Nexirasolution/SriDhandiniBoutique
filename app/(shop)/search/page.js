@@ -4,13 +4,13 @@ import { Suspense, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import ProductCard from '@/components/ProductCard';
 
-// White, black and gold palette (matches the other pages)
-const PAPER = '#FFFFFF';
-const BLACK = '#000000';
-const GREY = '#5E5E5E';       // secondary text on white
-const GOLD = '#C9A24B';       // rules and accents
-const GOLD_DEEP = '#8C6A12';  // gold text on white (readable contrast)
-const GOLD_LIGHT = '#FBF6E9'; // loading skeletons
+// Blush pink palette (matches the other pages)
+const PRIMARY = '#F4C2C2';    // rules
+const SECONDARY = '#FFF0F5';  // loading skeletons
+const ACCENT = '#C2185B';     // highlights
+const PAPER = '#FFFFFF';      // page background
+const INK = '#3D2932';        // main text
+const GREY = '#7A6670';       // secondary text on white
 const FONT_SERIF = "Georgia, 'Times New Roman', serif";
 
 function SearchResults() {
@@ -28,15 +28,15 @@ function SearchResults() {
   }, [q]);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-8" style={{ background: PAPER }}>
-      <div className="mb-6 pb-4" style={{ borderBottom: `1px solid ${GOLD}` }}>
+    <div className="max-w-7xl mx-auto px-4 py-8" style={{ background: PAPER, color: INK }}>
+      <div className="mb-6 pb-4" style={{ borderBottom: `1px solid ${PRIMARY}` }}>
         <h1
           className="text-2xl tracking-tight mb-1"
-          style={{ fontFamily: FONT_SERIF, color: BLACK, fontWeight: 400 }}
+          style={{ fontFamily: FONT_SERIF, color: INK, fontWeight: 400 }}
         >
           Search results for &ldquo;{q}&rdquo;
         </h1>
-        <p className="text-sm" style={{ color: GOLD_DEEP }}>
+        <p className="text-sm font-medium" style={{ color: ACCENT }}>
           {loading ? 'Searching…' : `${products.length} ${products.length === 1 ? 'product' : 'products'} found`}
         </p>
       </div>
@@ -47,7 +47,7 @@ function SearchResults() {
             <div
               key={i}
               className="aspect-[3/4] animate-pulse"
-              style={{ background: GOLD_LIGHT, borderRadius: '4px' }}
+              style={{ background: SECONDARY, borderRadius: '4px' }}
             />
           ))}
         </div>
